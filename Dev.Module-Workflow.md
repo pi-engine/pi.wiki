@@ -137,7 +137,7 @@ Step 4: QA
 * AB
 * Concurrency testing
 * Code execute time
-* DB
+* DB fetching count
 * etc
 
 **3: Security testing**
