@@ -382,22 +382,12 @@ Before operates a database, we should create a database or a table first. In the
         PRIMARY KEY  (`id`)
     );
 
-**Note:** all table names here must be quoted with '{' and '}', and all system tables must be prefixed with `core`.
+**Note:** all table names here must between '{' and '}', and all system tables must be prefixed with `core`.
 
 These creation codes will be executed automatically when the module installs. You can find a table named `{prefix}_{module name}_{table name}` in the installed database. Now we can operate the table by coding the action method.
 
 Controller plugin
 --------------------
-
-**acl**
-
-ACL is the abbreviation of Access Control List, it defines several roles and give them different authority to access resources. Pi also adopts this method to manage users. The `acl` plugin is used to fetch access controller list of current module.
-
-This plugin takes no parameter, and it should be used in `{Controller name}Controller.php` file like this:
-
-    $this->acl();
-
-The return value is a `Pi\Acl\Acl` instance contain list information.
 
 **config**
 
@@ -410,7 +400,7 @@ This plugin takes only one parameter, and it indicates the name of the configura
 **params**
 
 The `params` plugin helps you to get current module, controller and action information or parameters post by GET method.
-This plugin takes two parameters, the first parameter is a string describes the information want to fetch, it can be `module`, `controller`, `action` or parameter name, and the second parameter is optional, it will be set as return value if there is no value searched according to first parameter.
+This plugin takes two parameters, the first parameter is a string describes the information want to fetch, it can be `module`, `controller`, `action` or other parameter name, and the second parameter is optional, it will be set as return value if there is no value searched according to first parameter.
 
 For example, if you adding following code in module `login`, controller `index` and action `index` such as:
 
