@@ -135,8 +135,8 @@ Step 4: QA
 
 **2: Performance testing**
 * AB
-* 并发
-* 时间
+* Concurrency testing
+* Code execute time
 * DB
 * etc
 
