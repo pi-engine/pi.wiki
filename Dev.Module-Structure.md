@@ -30,7 +30,7 @@ As we know, a Web application can be divided into several parts with special fun
 
 **Multiple instances**
 
-A Pi module could be used many times to realize special function, these means users can install a module more than once in the Pi application.
+A Pi module could be used many times to realize special function, these means users can install a module more than once in the Pi application if the module itself allows.
 
 
 Main components of module
@@ -75,9 +75,9 @@ A module folder is a independent package and is kept in `usr/module` folder. Tak
      |-module
         |-demo
            |-asset
-           |  |-image
-           |  |-js
-           |  |-css
+           |  |-image (optional)
+           |  |-js (optional)
+           |  |-css (optional)
            |-config
            |-sql
            |-src
@@ -89,7 +89,7 @@ A module folder is a independent package and is kept in `usr/module` folder. Tak
               |-front
               |-admin
 
-* `asset` - used to store static files such as js, css and image, these files will be used for displaying pages. The asset folder will be publish to the `www` folder when installs, and it will be named `module-{module name}` in `www/asset` folder.
+* `asset` - used to store static files such as js, css and image, these files will be used for rendering pages. The asset folder will be publish to the `www/asset` folder when installs, and it will be named `module-{module name}` in `www/asset` folder.
 * `config` - used to store configuration files of the module, there must have a `module.php` in it to represent basic information of module, and which configuration file to use.
 * `sql` - includes sql file that is used to create tables.
 * `src/Controller/Front` - includes controller files of front section.
@@ -108,13 +108,15 @@ Configuration files allow user to define module navigation, route rules and basi
 
     return array(
         'meta'  => array(
-            'title'         => 'DEMO Sandbox',
-            'description'   => 'Examples and tests for developers.',
+            'title'         => _a('DEMO Sandbox'),
+            'description'   => _a('Examples and tests for developers.'),
             'version'       => '1.0.0',
             'license'       => 'New BSD',
             'logo'          => 'image/logo.png',
             'readme'        => 'docs/readme.txt',
-            'demo'          => 'http://demo.Pi.org/demo'
+            'demo'          => 'http://demo.Pi.org/demo',
+            'clonable'      => false,
+            'icon'          => 'fa-code',
         ),
         'author'    => array(
             'name'      => 'Taiwen Jiang',
@@ -124,30 +126,24 @@ Configuration files allow user to define module navigation, route rules and basi
         ),
         'dependency'    => array(
         ),
-        'maintenance'   => array(
-            'resource' => array(
-                'database'  => array(
-                    'sqlfile'   => 'sql/mysql.sql',
-                    'schema'    => array(
-                        'test'          => 'table',
-                        'page'          => 'table',
-                    )
-                ),
-                'config'    => 'config.php',
-                'block'     => 'block.php',
-                'bootstrap' => 1,
-                'event'     => 'event.php',
-                'search'    => array('callback' => array('search', 'index')),
-                'page'      => 'page.php',
-                'acl'       => 'acl.php',
-                'navigation'    => 'navigation.php',
-                'route'     => 'route.php',
-                'monitor'   => array('callback' => array('monitor', 'index')),
-                'test'      => array(
-                    'config'    => 'For test'
-                )
-            )
-        )
+        'resource' => array(
+            'database'  => array(
+                'sqlfile'   => 'sql/mysql.sql',
+            ),
+            'config'    => 'config.php',
+            'block'     => 'block.php',
+            'bootstrap' => 1,
+            'event'     => 'event.php',
+            'search'    => array('callback' => array('search', 'index')),
+            'page'      => 'page.php',
+            'acl'       => 'acl.php',
+            'navigation'    => 'navigation.php',
+            'route'     => 'route.php',
+            'monitor'   => array('callback' => array('monitor', 'index')),
+            'test'      => array(
+                'config'    => 'For test'
+            ),
+        ),
     );
 
 This array includes three parts: basic module information, author information and configuration file needed.
@@ -156,24 +152,24 @@ Basic module information is described by `meta` array, fields of `title`, `versi
 
 Author information is described by `author` array which includes fields of `name`, `email`, `website` and `credits`. Among these fields, `name` field is required, and the others are optional.
 
-The configuration information is mainly described by `maintenance` array which contains a `resource` array. In this array, each configure file name is assign to a special field, for example,if you want to add a configuration file to define the navigation of module, you can add a field such as `'navigation' => 'navigation.php'`. Files used to create database are defined in `database` array in `resource` array. The `database` array include `sqlfile` and `schema` two fields. The `sqlfile` field describes the file name of SQL schema or data and `schema` field describes tables to remove during uninstall.
+The `dependency` array is used to tell which module should installed first before this module do.
 
-**Note:** `schema` field is optional; in this field, name of key is table name, and value should be `table`.
+The configuration information is mainly described by `resource` array. In this array, each configuration file name is assign to a special field, for example, if you want to add a configuration file to define the navigation of module, you can add a field such as `'navigation' => 'navigation.php'`. Files used to create database are defined in `database` array in `resource` array. The `sqlfile` array in `database` describes the file name of SQL schema.
 
 Module controller
 --------------------
 
-As mentioned previous, we have a summary concept of controller. In this section we will introduce how to create a controller file. A controller is a class actual, so you should define its namespace first.
+As mentioned previous, we have a summary concept of controller. In this section we will introduce how to create a controller file. A controller is actually a class, so you should define its namespace first.
 
     namespace Module\Demo\Controller\Front;
 
-The namespace will help you to avoid conflict of classes with same name. Certainly, you should include the namespace of the class you want to use such as:
+The namespace will help you to avoid conflict of other classes with same name. Certainly, you should include the namespace of the class you want to use such as:
 
     use Pi\Mvc\Controller\ActionController;
 
 A controller is a class inherits from `Pi\Mvc\Controller\ActionController`, it has a standard name, which is `{controller name}Controller`, and the first letter of controller name must be uppercase.
 
-In a controller class, there are several actions, each action corresponding to a user request. The action method must be public so it can be access by other classes. Action name a format such as `{action name}Action`, but the first letter of action name should be lowercase.
+In a controller class, there are several actions, each action corresponding to a user request. The action method must be public so it can be access by other classes. Action name has a format such as `{action name}Action`, but the first letter of action name should be lowercase.
 
 Here is an example of controller file:
 
@@ -214,12 +210,12 @@ Here is an example of controller file:
         ...
     }
 
-  **Note:** we recommend you to create a `IndexController` and a `IndexAction` when create module, because there will route to `index` action of `index` controller if you do not set controller and action in your URL.
+  **Note:** we recommend you to create an `IndexController` and an `indexAction` when create module, because there will route to `index` action of `index` controller if you do not set controller and action in your URL.
 
 Module template
 ---------------------
 
-A module template is actual a `phtml` file in Pi. This file mainly contains HTML elements for displaying pages. To use a template, you should set the template in controller file first.
+A module template is actually a `phtml` file in Pi. This file mainly contains HTML elements for displaying pages. To use a template, you should set the template in controller file first.
 
     $this->view()->setTemplate('blank');
 
@@ -235,7 +231,7 @@ The `pthml` file also allows to use `PHP` scripts. For example:
     <div><?php echo 'module: ' . $module; ?></div>
     <div><?php echo 'The Param: ' . $TheParam; ?></div>
 
-You may find that there is a variable named `$title` in this code without define. Actural we have assign value to it in controller action method.
+You may find that there is a variable named `$title` in this code without define. Actually we have assign value to it in the action method.
 
     $this->view()->assign('title', 'Pi-Zend');
 
@@ -246,11 +242,11 @@ https://github.com/pi-engine/pi/wiki/Dev:Module-Form
 Module blocks
 ------------------
 
-Pi module provides blocks for application to use, these blocks are actual interfaces to actions in controllers.
+Pi module provides blocks for application to use, it also adopts the MVC structure.
 
 **Configuring blocks**
 
-In order to create a block, we should add a `block.php` file in `config` folder and add the configure message in the `module.php` file.
+In order to create a block, we should add a `block.php` file in `config` folder and add the configuration message in the `module.php` file.
 
 Supposing we want to add two blocks named `block-a` and `details`:
 
@@ -260,7 +256,7 @@ Supposing we want to add two blocks named `block-a` and `details`:
         // block-a block
         'block-a'    => array(
             'title'         => __('First Block'),
-            'description'   => __('Block with options and tempalte'),
+            'description'   => __('Block with options and template'),
             'render'        => array('block', 'blocka'),
             'template'      => 'block-a',
         ),
@@ -268,7 +264,7 @@ Supposing we want to add two blocks named `block-a` and `details`:
         // block-b block
         'block-b'  => array(
             'title'         => __('Second Block'),
-            'description'   => __('Block with custom options and tempalte'),
+            'description'   => __('Block with custom options and template'),
             'render'        => array('block', 'blockb'),
             'template'      => 'block-b',
         ),
@@ -278,7 +274,7 @@ Then you should add `block` field to `resource` array in `module.php`:
 
     'block'  => 'block.php',
 
-It also allows users to add configuration data for configure blocks, this configuration data will be stored in application's database when module installs, users can change the configuration data if need. To allow users to configure blocks, the only thing you need to do is add a `config` field in block array:
+It also allows users to add configuration data for configuring blocks, this configuration data will be stored in application's database when module installs, users can change the configuration data if need. To allow users to configure blocks, the only thing you need to do is adding a `config` field in block array:
 
 
     'block-a'   => array(
@@ -299,16 +295,16 @@ In the `config` array, the `edit` defines the form type for inputing data, and `
 
 **Creating blocks**
 
-Since we have configured the blocks, and we have two block for the module, now it time to create a block file to implement their function.
+Since we have configured the blocks, and we have two blocks for the module, now it time to create a block class to implement their function.
 
-You should create a `Block.php` that contain a block class in `src` folder.
+You should create a `Block.php` that contain a block class in `src/Block` folder.
 
 
-    namespace Module\Demo;
+    namespace Module\Demo\Block;
 
     class Block
     {
-        public static function blocka($options, $module = null)
+        public static function blocka($options = array(), $module = null)
         {
             $block = array(
                 'caption'   => __('Block A'),
@@ -318,7 +314,7 @@ You should create a `Block.php` that contain a block class in `src` folder.
             return $block;
         }
 
-        public static function blockb($options, $module = null)
+        public static function blockb($options = array(), $module = null)
         {
             $block = array(
                 'caption'   => __('Block B'),
@@ -333,9 +329,9 @@ In the code, the `options` parameter contains the data users set into the databa
 
 **Creating template**
 
-In the configuration section, we have set the templates of `block-a` and `block-b` to `block-a` and `block-b`, now it is necessary to create `block-a.phtml` and `block-b.phtml` in `template\block` folder:
+In the configuration section, we have set the templates of `blocka` and `blockb` to `block-a` and `block-b`, now we must create `block-a.phtml` and `block-b.phtml` in `template\block` folder:
 
-    module/login/template/block/block-a.phtml
+    module/demo/template/block/block-a.phtml
 
     <h2><?php echo $block['caption']; ?></h2>
     <p><?php echo $block['content']; ?></p>
