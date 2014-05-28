@@ -97,7 +97,8 @@ HTTP API
     * JSON string
       * status: request status
       * data: link address string
-  * Example:
+
+Example:
 
       function get($uri, $data, $options = array())
       {
