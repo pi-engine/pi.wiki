@@ -2,7 +2,7 @@
 
 Pi Engine assumes that you are running PHP 5.3 or higher with the Apache web server and MySQL, it also known as Win/Linux+Apache+MySQL+PHP.
 * Apache 2.2+
-* PHP 5.3+
+* PHP 5.4+
 * MySQL
 
 Meanwhile, a `php_apc.dll` extension is also required. We suggest you to install the WAMP integrated installation package if you use WIN OS. The WAMP and APC download page are showed as follows:
