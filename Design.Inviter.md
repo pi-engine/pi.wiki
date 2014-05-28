@@ -19,7 +19,7 @@ Databases
   |Unique ID|id|unsigned int|10|NULL|Unique, Not null, auto_increment|
   |User ID|uid|unsigned int|10|0|Not null|
   |Inviter ID|inviter|unsigned int|10|0|Not null|
-  |Mode|mode|varchar|255|' '|Not null, which mode do user get the registeration link, email ? direct link ...|
+  |Mode|mode|varchar|64|' '|Not null, which mode do user get the registeration link, email ? direct link ...|
   |Active|active|tinyint|1|0|Not null|
   |Create time|time_created|unsigned int|10|0|Not null|
   |Site appkey|appkey|varchar|32|' '|Not null, which site the user send the invitation|
@@ -29,7 +29,7 @@ Databases
 
   * **Key**
       * uid_appkey_active
-      * source
+      * mode
 
 Link Generator Classes
 ----------------------
