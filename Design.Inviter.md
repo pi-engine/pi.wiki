@@ -152,6 +152,7 @@ Example:
         * appkey: site appkey
         * time_created: registeration time of invitee
         * active: is active
+
 Example:
 
     $where = array(
