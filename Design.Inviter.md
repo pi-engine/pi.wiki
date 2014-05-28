@@ -152,7 +152,27 @@ Example:
         * appkey: site appkey
         * time_created: registeration time of invitee
         * active: is active
-  * Example:
+Example:
+
+    $where = array(
+        'uid'    => array(384, 385),
+        'appkey' => 2,
+    );
+    
+    $data = array();
+    $query = array();
+    array_walk($where, function ($value, $key) use (&$query) {
+        $query[] = $key . ':' . implode('&', $value);
+    });
+    $data['query']  = implode(',', $query);
+    $data['limit']  = 3;
+    $data['offset'] = 0;
+    $data['order']  = 'uid desc';
+    $data['field'] = 'appkey';
+    
+    $uri = 'http://account.eefocus.com/api/user/invite/get';
+    get($uri, $data, $options);
+
 * /api/user/invite/send
   * Desc: send invitation message if needed
   * Params:
