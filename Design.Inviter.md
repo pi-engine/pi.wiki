@@ -99,40 +99,36 @@ HTTP API
       * data: link address string
   * Example:
 
-    function get($uri, $data, $options = array())
-    {
-        if (isset($options['authorization'])) {
-            $auth = $options['authorization'];
-        }
-
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, $uri);
-        curl_setopt($ch, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
-        curl_setopt($ch, CURLOPT_USERPWD, $auth['username'] . ':' . $auth['password']);
-        curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0");
-        curl_setopt($ch, CURLOPT_POST, 1);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
-
-        $result = curl_exec($ch);
-
-        return json_decode($result, true);
-    }
-
-    $options = array(
-        'authorization' => array(
-            'httpauth'  => 'basic',
-            'username'  => 'zongshu',
-            'password'  => 'zongshu',
-        ),
-    );
-
-    $data = array(
-        'uid'    => 375,
-        'appkey' => 2,
-    );
-
-    $uri = 'http://account.eefocus.com/api/user/invite/get-link';
-    $result = get($uri, $data, $options);
+      function get($uri, $data, $options = array())
+      {
+          if (isset($options['authorization'])) {
+              $auth = $options['authorization'];
+          }
+       
+          $ch = curl_init();
+          curl_setopt($ch, CURLOPT_URL, $uri);
+          curl_setopt($ch, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
+          curl_setopt($ch, CURLOPT_USERPWD, $auth['username'] . ':' . $auth['password']);
+          curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0");
+          curl_setopt($ch, CURLOPT_POST, 1);
+          curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+          
+          $result = curl_exec($ch);
+          return json_decode($result, true);
+      }
+      $options = array(
+          'authorization' => array(
+              'httpauth'  => 'basic',
+              'username'  => 'zongshu',
+              'password'  => 'zongshu',
+          ),
+      );
+      $data = array(
+          'uid'    => 375,
+          'appkey' => 2,
+      );
+      $uri = 'http://account.eefocus.com/api/user/invite/get-link';
+      $result = get($uri, $data, $options);
 
 * /api/user/invite/get
   * Desc: get inviters info
