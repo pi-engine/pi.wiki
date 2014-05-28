@@ -86,7 +86,7 @@ HTTP API
   * Desc: get invitation link
   * Params:
     * `appkey`: appkey of site, required
-    * `uid`: user id, optional, current logged user ID will be used if this parameter is not set
+    * `uid`: user id, required
     * `mode`: which mode link needed, optional, default value is `direct-link`, its value should be:
        * direct-link
        * email
