@@ -52,7 +52,7 @@ Link Generator Classes
   * `generate()`
     * Generate invitation link, include the `ikey` params, required
   * `resolve()`
-    * Resolve params `ikey` from registeration link into `uid`, `appkey` and `source`, required
+    * Resolve params `ikey` from registeration link into `uid`, `appkey` and `mode`, required
   * `render()`
     * Render HTML tags displayed in invitation page for user to copy its link, required
   * `send()`
