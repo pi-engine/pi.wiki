@@ -82,7 +82,7 @@ Configuration
 HTTP API
 --------
 
-* /api/user/invite/get-link
+* `/api/user/invite/get-link`
   * Desc: get invitation link
   * Params:
     * `appkey`: appkey of site, required
@@ -131,7 +131,7 @@ Example:
       $uri = 'http://account.eefocus.com/api/user/invite/get-link';
       $result = get($uri, $data, $options);
 
-* /api/user/invite/get
+* `/api/user/invite/get`
   * Desc: get inviters info
   * Params:
     * `uid`: invitee user ID, optional
@@ -174,7 +174,7 @@ Example:
     $uri = 'http://account.eefocus.com/api/user/invite/get';
     get($uri, $data, $options);
 
-* /api/user/invite/send
+* `/api/user/invite/send`
   * Desc: send invitation message if needed
   * Params:
     * `mode`: which mode is used to send message (e.g. : email, message), required
