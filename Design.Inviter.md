@@ -100,35 +100,39 @@ HTTP API
 
 Example:
 
+      // Get content by curl
       function get($uri, $data, $options = array())
       {
-          if (isset($options['authorization'])) {
-              $auth = $options['authorization'];
-          }
-       
           $ch = curl_init();
           curl_setopt($ch, CURLOPT_URL, $uri);
-          curl_setopt($ch, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
-          curl_setopt($ch, CURLOPT_USERPWD, $auth['username'] . ':' . $auth['password']);
           curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0");
           curl_setopt($ch, CURLOPT_POST, 1);
           curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
-          
+
+          if (isset($options['authorization'])) {
+              $auth     = $options['authorization'];
+              $username = isset($auth['username']) ? $auth['username'] : '';
+              $password = isset($auth['password']) ? $auth['password'] : '';
+              curl_setopt($ch, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
+              curl_setopt($ch, CURLOPT_USERPWD, $username . ':' . $password);
+          }
           $result = curl_exec($ch);
+
           return json_decode($result, true);
       }
+
       $options = array(
           'authorization' => array(
               'httpauth'  => 'basic',
-              'username'  => 'zongshu',
-              'password'  => 'zongshu',
+              'username'  => 'yourusername',
+              'password'  => 'yourpassword',
           ),
       );
       $data = array(
           'uid'    => 375,
           'appkey' => 2,
       );
-      $uri = 'http://account.eefocus.com/api/user/invite/get-link';
+      $uri    = 'http://{your user center domain}/api/user/invite/get-link';
       $result = get($uri, $data, $options);
 
 * `/api/user/invite/get`
@@ -155,25 +159,32 @@ Example:
 
 Example:
 
+    // Get content by curl
+    $options = array(
+          'authorization' => array(
+              'httpauth'  => 'basic',
+              'username'  => 'yourusername',
+              'password'  => 'yourpassword',
+          ),
+      );
+
+    $query = $data = array();
     $where = array(
         'uid'    => array(384, 385),
         'appkey' => 2,
     );
-    
-    $data = array();
-    $query = array();
     array_walk($where, function ($value, $key) use (&$query) {
-        $query[] = $key . ':' . implode('&', $value);
+        $query[] = $key . ':' . implode('&', (array) $value);
     });
     $data['query']  = implode(',', $query);
     $data['limit']  = 3;
     $data['offset'] = 0;
     $data['order']  = 'uid desc';
-    $data['field'] = 'appkey';
+    $data['field']  = 'appkey';
     
-    $uri = 'http://account.eefocus.com/api/user/invite/get';
+    $uri    = 'http://{your user center domain}/api/user/invite/get';
     // The declare of get method is as same as that above
-    get($uri, $data, $options);
+    $result = get($uri, $data, $options);
 
 * `/api/user/invite/send`
   * Desc: send invitation message if needed
