@@ -172,6 +172,7 @@ Example:
     $data['field'] = 'appkey';
     
     $uri = 'http://account.eefocus.com/api/user/invite/get';
+    // The declare of get method is as same as that above
     get($uri, $data, $options);
 
 * `/api/user/invite/send`
