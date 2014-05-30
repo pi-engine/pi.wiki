@@ -108,6 +108,8 @@ Example:
           curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0");
           curl_setopt($ch, CURLOPT_POST, 1);
           curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+          curl_setopt($ch, CURLOPT_HEADER, 0);
+          curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 
           if (isset($options['authorization'])) {
               $auth     = $options['authorization'];
