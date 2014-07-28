@@ -44,7 +44,8 @@
 ###  2）写一个空白模块，要求可安装、可卸载：V 0.1
      a)	在usr的module中新建一个文件夹
      b)	按照其他模块的目录格式去配置你的module.php文件，
-     c)	meta的三个配置东西是必写的title version licence，其他都是可选的。（参考文档里的Configuration file写的很清楚）
+     c)	meta的三个配置东西是必写的title version licence，其他都是可选的。
+       （参考文档里的Configuration file写的很清楚）
 ###  3）输出 "Hello world!"，要求用Controller，模板：V 0.2
      a)	使用正确的命名空间，引用正确的文件。
      b)	在front文件间里建立controller文件，assign一个值到模版中的front，
@@ -58,7 +59,8 @@
      b)	在form文件夹下书写form文件。配置信息与数据库中对应起来。
      c)	在controller中进行接收处理，分配给template
 ###  6）在后台显示所有记录列表，要求用admin controller和模板：V 0.5
-     a)	在创建好数据库后，需要从数据库中拿出你说需要的信息，然后以列表的形式列出来，这个在后台显示那就需要用的admin里边的controller，
+     a)	在创建好数据库后，需要从数据库中拿出你说需要的信息，然后以列表的形式列出来，这个在后台显示那就需要
+        用的admin里边的controller，
      b)	还是参照demo，与数据库连接起来。Foreach循环的时候写上自己的数据。
      c)	写好方法后在到相应的.phtml文件接收数据进行输出。
 ###  7）添加模块配置，控制是否在用户提交后显示的内容；如果是，则显示：V 0.6
