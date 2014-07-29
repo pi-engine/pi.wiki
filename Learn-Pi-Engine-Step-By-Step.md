@@ -9,8 +9,8 @@
 * 在trello中没有delete的概念，所有的删除就是archive起来，日后还可以找到。
 * 每个成员对 Trello 中的任务所作出的任何改动都会记录下来，所以项目的负责人可以根据团队的进度进行统筹安排
 <br>
-## 2）Github（版本控制器）
 
+## 2）Github（版本控制器）
 * 	注册github帐号，登录
 * 	找到pi框架，fork Pi Engine，地址 https://github.com/pi-engine/pi
 * 	在github上的Pi Engine的首页的右上方都会看到三个标识 
