@@ -38,7 +38,7 @@
      * 参考文档：https://github.com/pi-engine/pi/wiki/Dev.Module-Structure
      * 必须了解这个文档
 
-1）Description
+### 1）Description
       目标：学会按Pi Engine规范开发模块。
       方式：分步完成一个简单的Pi模块。
    **Checklist**
