@@ -44,7 +44,7 @@
     * 写完之后保存就会在你对应建立的po文件目录下出现同名的mo文件。
     * 正确的引用后就可以在你的页面看见翻译过后的文字了
 
-![](http://b390.photo.store.qq.com/psb?/V10ZHUW34ImvjQ/4aMaZ0Q*UQsL5pRihUa94YH8J1PShMM8FfmqfXwQ44M!/b/dP2DgegkHgAA&bo=KgLXAAAAAAABANg!)
+![](http://b389.photo.store.qq.com/psb?/V10ZHUW34ImvjQ/T0hoEAjwaKOfG4WdT4vFARTkKlT32VdI*MUsmumagSs!/b/dHH65edoFQAA&bo=gQPoAQAAAAADAE4!)
  
 
 
