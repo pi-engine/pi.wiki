@@ -8,7 +8,7 @@
     * 项目名称和版本 
     * 源代码字符集是UTF-8
 
-![翻译属性](http://b388.photo.store.qq.com/psb?/V10ZHUW34ImvjQ/LXwUQPHZYLqmS0bvCINkt1XA8kKB3sQvaVzIyD67UPM!/b/dCp5UOccBgAA&bo=WgFSAQAAAAABAC8!)
+![翻译属性](http://b389.photo.store.qq.com/psb?/V10ZHUW34ImvjQ/PtsrLDXpJa4tPRDQTYkqyKMiwpYLaVwPfa8Z.NCvYok!/b/dIFV5OdFFQAA&bo=oQJwAQAAAAADAPc!)
  
 
 * 源路径
@@ -16,14 +16,14 @@
     * 路径就是点击第二个图标进行编辑，写上你的模块所在的绝对路径
     * （注意是模块的路径）
 
-![源路径](http://b390.photo.store.qq.com/psb?/V10ZHUW34ImvjQ/gIKlDNxbRa8L8aG2LxGOSHfeIwuGK2oxB.HjhGJ.FFs!/b/dNJie.gdHgAA&bo=XwHZAAAAAAABAKA!)
+![源路径](http://a2.qpic.cn/psb?/V10ZHUW34ImvjQ/PJZOhiJCShCR24lSRPksJwgUseCDfmT9ezM0mEvLU9I!/b/dDiGU.eKBgAA&bo=TQLLAAAAAAADAKE!&rf=viewer_4)
  
 
 * 源关键字
     * 参考Pi框架下docs里边的readme-i18n.txt
     * 不同的文件名对应着不同的关键字
 
-![源关键字](http://a3.qpic.cn/psb?/V10ZHUW34ImvjQ/cPdwTB0fNidEGCrKSx5X4dT76w6PjrDuLUd29EJTJug!/b/dFHg5efxFAAA&bo=aAG1AAAAAAABAPs!&rf=viewer_4)
+![源关键字](http://b391.photo.store.qq.com/psb?/V10ZHUW34ImvjQ/wZERu24ncVL8zSGSnPa9*juce3i8V3PS03SX4zmugaY!/b/dDgQFOnpKQAA&bo=LwLJAAAAAAADAME!)
  
 
 ##### 设置好这些之后。先确定然后保存最后更新
