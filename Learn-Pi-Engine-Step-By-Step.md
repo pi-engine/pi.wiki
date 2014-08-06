@@ -11,7 +11,7 @@
 
 #####  2）Github（版本控制器）
 * 注册github帐号，登录
-* 找到pi框架，fork Pi Engine，地址 https://github.com/pi-engine/pi
+* 找到pi框架，fork Pi Engine，[地址](https://github.com/pi-engine/pi)
 * 在github上的Pi Engine的首页的右上方都会看到三个标识 
 * Watch：watch 的作用是关注，目的是更新的时候，你可以收到通知。
 * Star：star 的作用是收藏，目的是方便以后查找。
