@@ -122,7 +122,6 @@ Notation
 * [Course 9: Others (APIs/Localization/Updating/Cache)](https://github.com/pi-engine/pi/wiki/Tutorial.Others-I:-Module-API.zh_cn) [zh-cn|V]
 * [Course 11: Pi Engine Mechanism](https://github.com/pi-engine/pi/wiki/Toturial.Pi-Engine-Mechanism.zh_cn) [zh-cn|V]
 * [Learn Pi Engine Step By Step](https://github.com/pi-engine/pi/wiki/Learn-Pi-Engine-Step-By-Step)  [zh-cn|V]
-* [Learn Poedit](https://github.com/pi-engine/pi/wiki/Learn-Poedit)  [zh-cn|V]
 
 # Translator (I18n) Guide
 * [I18n Skeleton](https://github.com/pi-engine/pi/blob/master/doc/readme-i18n.txt) [>]
