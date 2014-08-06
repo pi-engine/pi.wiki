@@ -31,7 +31,7 @@
 ####  二、开始书写分布模块
 * 准备：
      * 了解pi框架下各个模块的文件结构，每个模块下都包含那些文件夹和文件，可以仿照demo来书写你的模块
-     * 参考文档：https://github.com/pi-engine/pi/wiki/Dev.Module-Structure
+     * [参考文档](https://github.com/pi-engine/pi/wiki/Dev.Module-Structure)
      * 必须了解这个文档
 
 #####  1）Description
