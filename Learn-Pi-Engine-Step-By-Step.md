@@ -81,6 +81,7 @@ Checklist
 1. 首先在写的过程中用特定的格式书写你要输出的信息（参考Pi中doc里边的readme-i18n）
 1. 关联的页面是locale文件夹，这个文件夹主要用于语言的本地化
 1. 每个po文件都会对应一个mo文件。Po文件是从当前模块提取，mo文件是通过poedit生成的。
+1. [如何使用Poedit](https://github.com/pi-engine/pi/wiki/Learn-Poedit)
 
 #####   9）设置导航，点击导航对应其模块的一个页面
 1. 建立nav.php，设置里边的front和admin。
