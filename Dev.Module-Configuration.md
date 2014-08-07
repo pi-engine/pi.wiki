@@ -397,7 +397,7 @@ This configuration file is used to operate with page, it achieves the following 
 3. Creating the page's accessing controller list.
 
 
-
+```
     return array(
         // Front section
         'front' => array(
@@ -419,7 +419,7 @@ This configuration file is used to operate with page, it achieves the following 
             ...
         ),
     );
-
+```
 In this configuration data:
 
 * `front` field - indicates the section to which the pages belong, it also can be `admin` and `feed`;
