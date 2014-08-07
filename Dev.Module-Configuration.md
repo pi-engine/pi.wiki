@@ -398,27 +398,27 @@ This configuration file is used to operate with page, it achieves the following 
 
 
 ```
-    return array(
-        // Front section
-        'front' => array(
-            array(
-                'cache_ttl'     => 0,
-                'cache_level'   => 'locale',
-                'title'         => __('Module homepage'),
-                'controller'    => 'index',
-                'action'        => 'index',
-                'block'         => 1,
-                'access'        => array(
-                    'guest'   => 0,
-                    'member'  => 1,
-                ),
-                'parent'        => array(
-                    'name'    => 'public',
-                    'module'  => 'system',
+return array(
+    // Front section
+    'front' => array(
+        array(
+            'cache_ttl'     => 0,
+            'cache_level'   => 'locale',
+            'title'         => __('Module homepage'),
+            'controller'    => 'index',
+            'action'        => 'index',
+            'block'         => 1,
+            'access'        => array(
+                'guest'   => 0,
+                'member'  => 1,
             ),
-            ...
+            'parent'        => array(
+                'name'    => 'public',
+                'module'  => 'system',
         ),
-    );
+        ...
+    ),
+);
 ```
 In this configuration data:
 
