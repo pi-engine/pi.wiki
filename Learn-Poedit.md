@@ -16,7 +16,8 @@
     * 路径就是点击第二个图标进行编辑，写上你的模块所在的绝对路径
     * （注意是模块的路径）
 
-![源路径](http://a2.qpic.cn/psb?/V10ZHUW34ImvjQ/PJZOhiJCShCR24lSRPksJwgUseCDfmT9ezM0mEvLU9I!/b/dDiGU.eKBgAA&bo=TQLLAAAAAAADAKE!&rf=viewer_4)
+![源路径]
+(http://b388.photo.store.qq.com/psb?/V10ZHUW34ImvjQ/PJZOhiJCShCR24lSRPksJwgUseCDfmT9ezM0mEvLU9I!/b/dDiGU.eKBgAA&bo=TQLLAAAAAAADAKE!&rf=viewer_4)
  
 
 * 源关键字
