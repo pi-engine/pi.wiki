@@ -1,3 +1,15 @@
+## Article module reconstruct
+
+* Achieved
+  * Another category named 'cluster'
+  * Add/Update custom fields by configuration
+  * Add/Update compound fields and table by configuartion
+  * Common fields element component
+  * Image upload form reconstruction of category, cluster, topic
+
+* Table removed
+  * `extended`: all custom field can be insert into `article` table by configuration, 
+
 ## References
    * Repo: [Module article](https://github.com/pi-module/article)
    * [Features by voltan](https://github.com/pi-module/article/wiki/Module.article)
