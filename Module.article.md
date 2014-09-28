@@ -8,7 +8,9 @@
   * Image upload form reconstruction of category, cluster, topic
 
 * Table removed
-  * `extended`: all custom field can be insert into `article` table by configuration, 
+  * `extended`: all custom field can be insert into `article` table by configuration, your data should be moved to article table
+  * `draft_asset`: the draft asset data are stored in `draft` table
+  * `related`: this table is performanced as compound table named `custom_related`
 
 ## References
    * Repo: [Module article](https://github.com/pi-module/article)
