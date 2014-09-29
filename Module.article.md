@@ -12,6 +12,15 @@
   * `draft_asset`: the draft asset data are stored in `draft` table
   * `related`: this table is performanced as compound table named `custom_related`
 
+## New Features
+
+* Support custom fields
+* Fields management
+* Add cluster as same as category
+  * Support multiple category for one article
+  * Support list page, detail page dress up for different cluster respectively
+* Reconstruct image upload as a component
+
 ## References
    * Repo: [Module article](https://github.com/pi-module/article)
    * [Features by voltan](https://github.com/pi-module/article/wiki/Module.article)
