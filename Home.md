@@ -34,7 +34,7 @@ Notation
 
 ## Operation Guide
 * [Nginx Deployment](https://github.com/pi-engine/pi/blob/master/doc/nginx.conf) [>]
-* [Nginx Virtual Host](https://github.com/pi-engine/pi/blob/master/doc/nginx-site.conf) [>]
+* [Nginx Virtual Host](https://github.com/pi-engine/pi/blob/master/doc/SAMPLE-deploy-nginx-site.md) [>]
 
 # Developer Guide
 
