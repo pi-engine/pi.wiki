@@ -17,9 +17,10 @@ Enable or disable debugger.
 
   * flag
 
-  Value `true` to enable debugger, or else disabled debugger.
+  Value `true` to enable debugger, or else disabled debugger. If the value is given, it will also decide whether to register exception handler and error handler.
 
-  default as null, whether to use debugger will depend on configuration file.
+  default as null, you can set ip white list in configuration file to allow parts of user to view the debugger info. 
+  Or else, debugger is always enabled.
 
 **Examples**
 
@@ -29,3 +30,39 @@ Enable or disable debugger.
     Pi::service('log')->active(true);
     # Disable debugger
     Pi::service('log')->active(false);
+
+
+mute
+---------------------
+
+    mute($flag = true)
+
+Enable or disable debugger panel.
+
+Debugger panel includes: log, debugger, profiler and dbprofiler.
+
+* Log panel: output info, err, warning etc during script execution.
+* Debugger panel: output variables by `d()` method.
+* Profiler: output execution time of block, action.
+* DBProfiler: output execution time of each sql query.
+
+**Note**
+
+    Both active() and mute() methods can make the debugger panel at bottom of page visible or invisible. The different is that, active() disabled all debug behavior, mute() just hides the debugger panel, and develop can still exports log to system log or file.
+
+**Parameters**
+
+  * flag
+
+  Value `true` to disable debugger panel, or else enable debugger panel. Default as true.
+
+
+**Examples**
+
+    # Use in action
+    public function demoAction()
+    {
+        Pi::service('log')->mute();
+        ...
+    }
+
