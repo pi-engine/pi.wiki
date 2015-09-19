@@ -163,3 +163,36 @@ Log DB query profiling info.
         'status'  => true,
     ]);
 
+
+
+start & end
+---------------------
+
+    start($name = 'Pi Engine')
+    end($name = 'Pi Engine')
+
+These two methods use together to review the performance of a piece of codes.
+
+**Parameters**
+
+  * name
+
+  To specify which two log are a pair. And it will be posable to calculate execution duration and memory used.
+  
+**Examples**
+
+    // Recode performance when start
+    Pi::service('log')->start('test');
+    $result = [];
+    for ($i = 0; $i < 1000; $i++) {
+        $result[] = $i;
+    }
+    Pi::service('log')->end('test');
+
+In the db panel, it will export:
+
+    19:55:20.0098
+    test - time: 0.0002; realmem: 0; emalloc: 145024
+
+
+
