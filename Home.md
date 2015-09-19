@@ -59,7 +59,7 @@ Notation
 * [Module Workflow](https://github.com/pi-engine/pi/wiki/Dev.Module-Workflow) [E]
 * [Module Structure](https://github.com/pi-engine/pi/wiki/Dev.Module-Structure) [V]
 * [Kernel APIs](https://github.com/pi-engine/pi/wiki/Dev.Kernel-APIs) [E]
-* [Pi Service](https://github.com/pi-engine/pi/wiki/Dev.Pi-Services)
+* [Pi Service](https://github.com/pi-engine/pi/wiki/Dev.Pi-Services) [R]
 * [Configuration](https://github.com/pi-engine/pi/wiki/Dev.Module-Configuration) [V]
 * [Authorization](https://github.com/pi-engine/pi/wiki/Dev.Module-Authorization) [E]
 * [Customization for installation](https://github.com/pi-engine/pi/wiki/Dev.Module-Installation) [V]
