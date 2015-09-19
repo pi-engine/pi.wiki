@@ -27,7 +27,7 @@ Now we can focus on the Pi/Application/Service folder, and find all services pro
 * [Pi::service('geoIp')]()
 * [Pi::service('i18n')]()
 * [Pi::service('image')]()
-* [Pi::service('log')]()
+* [Pi::service('log')](https://github.com/pi-engine/pi/wiki/Dev.Pi.service.log)
 * [Pi::service('mail')]()
 * [Pi::service('markup')]()
 * [Pi::service('media')]()
