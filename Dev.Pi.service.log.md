@@ -20,7 +20,7 @@ Enable or disable debugger.
   Value `true` to enable debugger, or else disabled debugger. If the value is given, it will also decide whether to register exception handler and error handler.
 
   default as null, you can set ip white list in configuration file to allow parts of user to view the debugger info. 
-  Or else, debugger is always enabled.
+  Or else, debugger is always enabled. Please refer to [Log service config]()
 
 **Examples**
 
@@ -65,4 +65,101 @@ Debugger panel includes: log, debugger, profiler and dbprofiler.
         Pi::service('log')->mute();
         ...
     }
+
+
+debugger
+---------------------
+
+    debugger(Pi\Log\Writer\Debugger $debugger = null)
+
+Set or get debugger instance. The debugger class is `Pi\Log\Writer\Debugger`.
+
+**Parameters**
+
+  * debugger
+
+  Set the debugger handler if value is not null, or else load debugger handler.
+
+**Returns**
+
+  Return value is `Pi\Log\Writer\Debugger` instance.
+
+
+**Examples**
+
+    // It is as same as Pi::service('log')->mute()
+    Pi::service('log')->debugger()->mute();
+
+
+
+profiler
+---------------------
+
+    profiler(Pi\Log\Profiler $profiler = null)
+
+Set or get profiler instance. The profiler class is `Pi\Log\Profiler`.
+
+**Parameters**
+
+  * profiler
+
+  Set the profiler handler if value is not null, or else load profiler handler.
+
+**Returns**
+
+  Return value is `Pi\Log\Profiler` instance.
+
+
+
+dbProfiler
+---------------------
+
+    dbProfiler(Pi\Log\DbProfiler $dbProfiler = null)
+
+Set or get dbProfiler instance. The dbProfiler class is `Pi\Log\DbProfiler`.
+
+**Parameters**
+
+  * dbProfiler
+
+  Set the dbProfiler handler if value is not null, or else load dbProfiler handler.
+
+**Returns**
+
+  Return value is `Pi\Log\DbProfiler` instance.
+
+
+
+db
+---------------------
+
+    db($info)
+
+Log DB query profiling info.
+
+**Parameters**
+
+  * info
+
+  Array include query info to log.
+  
+    * message: log message
+    * sql: mysql query
+    * parameters: query parameters
+    * start: query execution start, format is timestamp
+    * elapse: execution duration
+    * priorityName: priority name, such as ERR, INFO, ..., if it is empty and `status` is false, ERR will be used
+    * status: sql execution result
+  
+
+**Examples**
+
+    // Log will appear in db panel
+    Pi::service('log')->db([
+        'message' => '',
+        'sql'     => 'select * from test',
+        'start'   => time(),
+        'elapse'  => 0.00123456,
+        'status'  => true,
+    ]);
 
