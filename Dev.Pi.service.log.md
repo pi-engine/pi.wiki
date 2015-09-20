@@ -196,3 +196,115 @@ In the db panel, it will export:
 
 
 
+priorityName
+---------------------
+
+    priorityName($priorityValue)
+
+Get priority name if it exists.
+
+**Parameters**
+
+  * priorityValue
+
+  Priority value, type is integer. Part of them are:
+
+    * Pi\Log\Logger::EMERG
+    * Pi\Log\Logger::ALERT
+    * Pi\Log\Logger::CRIT
+    * For more values, please refer to Pi\Log\Logger class
+  
+**Examples**
+
+    Pi::service('log')->priorityName(Pi\Log\Logger::AUDIT);
+    // Or
+    Pi::service('log')->logger()->priorityName(10);
+
+Results are:
+
+    AUDIT
+    null
+
+
+
+writerPlugin
+---------------------
+
+    writerPlugin($name, array $options = null)
+
+Get log writer instance.
+
+**Parameters**
+
+  * name
+
+  Writer name, it can be:
+    
+    * `audit`: record logs into audit table
+    * `debugger`: record logs into debugger panel
+    * `syslog`: record logs into system log file
+    * `chromePhp`: record logs through chromePhp extension
+    * `db`: record logs into database
+    * `fingersCrossed`: ...
+    * `firePhp`: record logs into firePhp extension
+    * `mail`: send logs to mail
+    * `mongoDB`: set logs into mongoDB
+    * `stream`: record logs into file
+    * `zendMonitor`: record logs into zend platform
+
+For information on how these writer work, please refer to [Writers]()
+
+  * options
+
+  Writer options, accepted options are
+
+    * filters: array of filters to add to this filter
+    * formatter: formatter for this writer
+  
+**Examples**
+
+    $options = [
+        'filters' => [
+            [
+                'name'    => 'priority',
+                'options' => [
+                    'priority' => Pi\Log\Logger::ALERT,
+                    'operator' => '>=',
+                ],
+            ],
+        ],
+    ];
+    Pi::service('log')->writerPlugin('syslog', $options);
+    Pi::service('log')->logger()->writerPlugin('syslog', $options);
+
+
+
+log
+---------------------
+
+    log($priority, $message, $extra = array())
+
+Add a message as a log entry.
+
+**Parameters**
+
+  * priority
+
+  Logger priority.
+
+  * message
+
+  Message to log, can be either string or array, and array data will be formatted into string.
+
+  * extra
+
+  Extra data to be logged, if its value is integer, this parameter means the log time; as well as array type with `time` field.
+  
+**Examples**
+
+    $options = [
+        'time'  => time(),
+        'meta'  => 'hello',
+    ];
+    Pi::service('log')->log(Pi\Log\Logger::INFO, 'test log', $options);
+    Pi::service('log')->logger()->log(Pi\Log\Logger::INFO, 'test log', time());
