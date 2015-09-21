@@ -317,7 +317,7 @@ Add a message as a log entry.
 **Examples**
 
     $options = [
-        'time'  => strtotime('2015-09-01 22:00:00'),
+        'time'  => '2015-09-01 22:00:00',
         'line'  => __LINE__,
         'file'  => __FILE__,
     ];
@@ -357,7 +357,7 @@ Log an EMERG message.
 **Examples**
 
     $options = [
-        'time'  => strtotime('2015-09-01 22:00:00'),
+        'time'  => '2015-09-01 22:00:00',
         'line'  => __LINE__,
         'file'  => __FILE__,
     ];
