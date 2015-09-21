@@ -7,10 +7,10 @@ The `log` service is used to record logs in the debug panel, system log or custo
 
 Relevant documentation are:
 
-[Pi\Log\Formatter]()
-[Pi\Log\Writer]()
-[Zend\Log\Filter]()
-[Log service configuration]()
+* [Pi\Log\Formatter]()
+* [Pi\Log\Writer]()
+* [Zend\Log\Filter]()
+* [Log service configuration]()
 
 
 # APIs
