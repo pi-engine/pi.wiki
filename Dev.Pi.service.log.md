@@ -252,7 +252,7 @@ Get log writer instance.
     * `stream`: record logs into file
     * `zendMonitor`: record logs into zend platform
 
-For information on how these writer work, please refer to [Writers]()
+For information on how these writers work, please refer to [Writers]()
 
   * options
 
@@ -279,6 +279,7 @@ For information on how these writer work, please refer to [Writers]()
 
 
 
+
 log
 ---------------------
 
@@ -298,13 +299,345 @@ Add a message as a log entry.
 
   * extra
 
-  Extra data to be logged, if its value is integer, this parameter means the log time; as well as array type with `time` field.
+  Extra debug data to be logged, if its value is integer, this parameter means the log time; as well as array type with `time` field.
+
+    * time: time of log set manually
+    * line: line of the debug data
+    * file: file of the debug data
   
 **Examples**
 
     $options = [
-        'time'  => time(),
-        'meta'  => 'hello',
+        'time'  => strtotime('2015-09-01 22:00:00'),
+        'line'  => __LINE__,
+        'file'  => __FILE__,
     ];
-    Pi::service('log')->log(Pi\Log\Logger::INFO, 'test log', $options);
+    Pi::service('log')->log(Pi\Log\Logger::INFO, 'test log with line and file', $options);
     Pi::service('log')->logger()->log(Pi\Log\Logger::INFO, 'test log', time());
+
+
+Results in debug panel are:
+
+    22:00:0014411
+    [info] #14 in module/demo/src/Controller/Front/TestController.php
+    test log with line and file
+    11:35:2514428
+    [info]
+    test log
+
+
+
+
+emerg
+---------------------
+
+    emerg($message, $extra = array())
+
+Log an EMERG message.
+
+**Parameters**
+
+  * message
+
+  Message to log, refer to `message` parameter of `Pi\Log\Logger::log()` method.
+
+  * extra
+
+  Extra data to be logged, refer to `extra` parameter of `Pi\Log\Logger::log()` method.
+  
+**Examples**
+
+    $options = [
+        'time'  => strtotime('2015-09-01 22:00:00'),
+        'line'  => __LINE__,
+        'file'  => __FILE__,
+    ];
+    Pi::service('log')->emerg('test log with line and file', $options);
+    Pi::service('log')->logger()->emerg('test log', time());
+
+Results in debug panel:
+
+    22:00:0014411
+    [emerg] #14 in module/demo/src/Controller/Front/TestController.php
+    test log with line and file
+    11:44:2014428
+    [emerg]
+    test log
+
+
+
+
+alert
+---------------------
+
+    alert($message, $extra = array())
+
+Log an ALERT message.
+
+**Parameters**
+
+  * message
+
+  Message to log, refer to `message` parameter of `Pi\Log\Logger::log()` method.
+
+  * extra
+
+  Extra data to be logged, refer to `extra` parameter of `Pi\Log\Logger::log()` method.
+  
+**Examples**
+
+    $options = [
+        'time'  => strtotime('2015-09-01 22:00:00'),
+        'line'  => __LINE__,
+        'file'  => __FILE__,
+    ];
+    Pi::service('log')->alert('test log with line and file', $options);
+    Pi::service('log')->logger()->alert('test log', time());
+
+
+
+
+crit
+---------------------
+
+    crit($message, $extra = array())
+
+Log an CRIT message.
+
+**Parameters**
+
+  * message
+
+  Message to log, refer to `message` parameter of `Pi\Log\Logger::log()` method.
+
+  * extra
+
+  Extra data to be logged, refer to `extra` parameter of `Pi\Log\Logger::log()` method.
+  
+**Examples**
+
+    $options = [
+        'time'  => strtotime('2015-09-01 22:00:00'),
+        'line'  => __LINE__,
+        'file'  => __FILE__,
+    ];
+    Pi::service('log')->crit('test log with line and file', $options);
+    Pi::service('log')->logger()->crit('test log', time());
+
+
+
+
+
+err
+---------------------
+
+    err($message, $extra = array())
+
+Log an ERR message.
+
+**Parameters**
+
+  * message
+
+  Message to log, refer to `message` parameter of `Pi\Log\Logger::log()` method.
+
+  * extra
+
+  Extra data to be logged, refer to `extra` parameter of `Pi\Log\Logger::log()` method.
+  
+**Examples**
+
+    $options = [
+        'time'  => strtotime('2015-09-01 22:00:00'),
+        'line'  => __LINE__,
+        'file'  => __FILE__,
+    ];
+    Pi::service('log')->err('test log with line and file', $options);
+    Pi::service('log')->logger()->err('test log', time());
+
+
+
+
+warn
+---------------------
+
+    warn($message, $extra = array())
+
+Log an WARNING message.
+
+**Parameters**
+
+  * message
+
+  Message to log, refer to `message` parameter of `Pi\Log\Logger::log()` method.
+
+  * extra
+
+  Extra data to be logged, refer to `extra` parameter of `Pi\Log\Logger::log()` method.
+  
+**Examples**
+
+    $options = [
+        'time'  => strtotime('2015-09-01 22:00:00'),
+        'line'  => __LINE__,
+        'file'  => __FILE__,
+    ];
+    Pi::service('log')->warn('test log with line and file', $options);
+    Pi::service('log')->logger()->warn('test log', time());
+
+
+
+
+notice
+---------------------
+
+    notice($message, $extra = array())
+
+Log an NOTICE message.
+
+**Parameters**
+
+  * message
+
+  Message to log, refer to `message` parameter of `Pi\Log\Logger::log()` method.
+
+  * extra
+
+  Extra data to be logged, refer to `extra` parameter of `Pi\Log\Logger::log()` method.
+  
+**Examples**
+
+    $options = [
+        'time'  => strtotime('2015-09-01 22:00:00'),
+        'line'  => __LINE__,
+        'file'  => __FILE__,
+    ];
+    Pi::service('log')->notice('test log with line and file', $options);
+    Pi::service('log')->logger()->notice('test log', time());
+
+
+
+info
+---------------------
+
+    info($message, $extra = array())
+
+Log an INFO message.
+
+**Parameters**
+
+  * message
+
+  Message to log, refer to `message` parameter of `Pi\Log\Logger::log()` method.
+
+  * extra
+
+  Extra data to be logged, refer to `extra` parameter of `Pi\Log\Logger::log()` method.
+  
+**Examples**
+
+    $options = [
+        'time'  => strtotime('2015-09-01 22:00:00'),
+        'line'  => __LINE__,
+        'file'  => __FILE__,
+    ];
+    Pi::service('log')->info('test log with line and file', $options);
+    Pi::service('log')->logger()->info('test log', time());
+
+
+
+debug
+---------------------
+
+    debug($message, $extra = array())
+
+Log an DEBUG message.
+
+**Parameters**
+
+  * message
+
+  Message to log, refer to `message` parameter of `Pi\Log\Logger::log()` method.
+
+  * extra
+
+  Extra data to be logged, refer to `extra` parameter of `Pi\Log\Logger::log()` method.
+  
+**Examples**
+
+    $options = [
+        'time'  => strtotime('2015-09-01 22:00:00'),
+        'line'  => __LINE__,
+        'file'  => __FILE__,
+    ];
+    Pi::service('log')->debug('test log with line and file', $options);
+    Pi::service('log')->logger()->debug('test log', time());
+
+
+
+
+audit
+---------------------
+
+    audit($message, $extra = array())
+
+Log an AUDIT message.
+
+**Parameters**
+
+  * message
+
+  Message to log, refer to `message` parameter of `Pi\Log\Logger::log()` method.
+
+  * extra
+
+  Extra data to be logged, refer to `extra` parameter of `Pi\Log\Logger::log()` method.
+  
+**Examples**
+
+    $options = [
+        'time'  => strtotime('2015-09-01 22:00:00'),
+        'line'  => __LINE__,
+        'file'  => __FILE__,
+    ];
+    Pi::service('log')->audit('test log with line and file', $options);
+    Pi::service('log')->logger()->audit('test log', time());
+
+
+addWriter
+-----------
+
+    addWriter($writer, $priority = 1, array $options = array())
+
+
+Add a writer instance into a logger, documentation will come soon.
+
+
+
+addWriter
+-----------
+
+    addWriter($writer, $priority = 1, array $options = array())
+
+
+Add a writer instance into a logger, documentation will come soon.
+
+
+
+getWriters
+-----------
+
+    getWriters()
+
+
+Get all writers, documentation will come soon.
+
+
+
+setWriters
+-----------
+
+    setWriters($writers)
+
+
+Set writers, documentation will come soon.
