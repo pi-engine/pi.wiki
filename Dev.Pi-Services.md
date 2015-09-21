@@ -4,7 +4,7 @@ Pi provides a series of service APIs, these services are independent instances, 
 
 # How to recognize services
 
-The entry of service is in Pi.php, we can find a static method named `service()` in the class. This method needed two parameters, and the first one of them specify the service name. The string will be use to assemble class name, and the classes are placed in Pi/Application/Service folder. For example `Pi::service('asset')` mean a class named `Pi\Application\Service\Asset` is instantiated, then you can use it to call its public APIs.
+The entry of service is in Pi.php, we can find a static method named `service()` in the class. This method needed two parameters, and the first one of them specify the service name. The string will be use to assemble class name, and the classes are placed in Pi/Application/Service folder. **For example** `Pi::service('asset')` mean a class named `Pi\Application\Service\Asset` is instantiated, then you can use it to call its public APIs.
 
 # Provided Service APIs
 
