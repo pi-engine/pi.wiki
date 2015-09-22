@@ -288,6 +288,70 @@ For information on how these writers work, please refer to [Writers]()
 
 
 
+addWriter
+-----------
+
+    addWriter($writer, $priority = 1, array $options = array())
+
+
+Add a writer instance into a logger. Then the Pi Engine will record logs into indicated media via these writers.
+
+**Parameters**
+
+  * writer
+
+  Writer name or writer instance. Allowed writer name are list in `writerPlugin` method.
+
+  * priority
+
+  Priority to call the writer.
+
+  * options
+
+  Writer options, accepted options are
+
+    * filters: array of filters to add to this filter
+    * formatter: formatter for this writer
+  
+**Examples**
+
+    Pi::service('log')->addWriter('audit');
+    Pi::service('log')->logger()->addWriter('audit');
+    $options = [
+        'filters' => [
+            [
+                'name'    => 'priority',
+                'options' => [
+                    'priority' => Pi\Log\Logger::ALERT,
+                    'operator' => '>=',
+                ],
+            ],
+        ],
+    ];
+    $writer = new Pi\Log\Syslog($options);
+    Pi::service('log')->addWriter('syslog', 2, $options);
+    Pi::service('log')->addWriter($writer, 2);
+
+
+
+getWriters
+-----------
+
+    getWriters()
+
+
+Get all writers, documentation will come soon.
+
+
+
+setWriters
+-----------
+
+    setWriters($writers)
+
+
+Set writers, documentation will come soon.
+
 
 log
 ---------------------
@@ -584,7 +648,6 @@ Log an DEBUG message.
 
 
 
-
 audit
 ---------------------
 
@@ -611,42 +674,3 @@ Log an AUDIT message.
     ];
     Pi::service('log')->audit('test log with line and file', $options);
     Pi::service('log')->logger()->audit('test log', time());
-
-
-addWriter
------------
-
-    addWriter($writer, $priority = 1, array $options = array())
-
-
-Add a writer instance into a logger, documentation will come soon.
-
-
-
-addWriter
------------
-
-    addWriter($writer, $priority = 1, array $options = array())
-
-
-Add a writer instance into a logger, documentation will come soon.
-
-
-
-getWriters
------------
-
-    getWriters()
-
-
-Get all writers, documentation will come soon.
-
-
-
-setWriters
------------
-
-    setWriters($writers)
-
-
-Set writers, documentation will come soon.
