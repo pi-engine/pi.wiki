@@ -23,24 +23,24 @@
   * When achieves review, deleting the by [***]() information, and changing the status to `Verified`
 * **APIs Format**
 
-For example:
+Markdown syntax of API format are:
 
-demo
----------------------
+    demo
+    ---------------------
 
-    demo($param = null)
+        demo($param = null)
 
-demo function description.
+    demo function description.
 
-**Parameters**
+    **Parameters**
 
-  * param
+      * param
 
-  Parameters description
+      Parameters description
 
-**Examples**
+    **Examples**
 
-    Examples
+        Examples`
 
 
 
