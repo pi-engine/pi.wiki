@@ -21,6 +21,28 @@
 * **Reviewing Documentation**
   * Adding the information by [***]() before status, and changing the status to `In review`
   * When achieves review, deleting the by [***]() information, and changing the status to `Verified`
+* **APIs Format**
+
+For example:
+
+demo
+---------------------
+
+    demo($param = null)
+
+demo function description.
+
+**Parameters**
+
+  * param
+
+  Parameters description
+
+**Examples**
+
+    Examples
+
+
 
 ## 中文使用者请看这里
 * **添加新文档**
