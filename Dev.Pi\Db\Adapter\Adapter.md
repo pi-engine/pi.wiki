@@ -1,1 +1,1 @@
-dbprofiler
+* [Zend\Db\Adapter\Profiler\Profiler]()
