@@ -37,6 +37,10 @@ Markdown syntax of API format are:
       * param
 
       Parameters description
+  
+    **Return**
+
+    Return value
 
     **Examples**
 
