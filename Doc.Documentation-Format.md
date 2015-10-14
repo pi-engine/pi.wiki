@@ -40,7 +40,7 @@ Markdown syntax of API format are:
 
     **Examples**
 
-        Examples`
+        Examples
 
 
 
