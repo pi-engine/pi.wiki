@@ -61,5 +61,8 @@ Execute a sql.
         'active' => 1,
         'id'     => 1,
     ]);
+
+    // Change ResultSet to array
+    $result = $resultSet->toArray();
     
     
