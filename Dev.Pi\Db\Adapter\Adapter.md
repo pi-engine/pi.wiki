@@ -57,7 +57,7 @@ Execute a sql.
 
     // Execute prepare statement, sql is not query, result will be Result instance
     $sql = 'update demo set active = :active where id = :id';
-    $resultSet = $adapter->query($sql, [
+    $result = $adapter->query($sql, [
         'active' => 1,
         'id'     => 1,
     ]);
