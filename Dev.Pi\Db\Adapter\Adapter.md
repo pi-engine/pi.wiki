@@ -64,5 +64,12 @@ Execute a sql.
 
     // Change ResultSet to array
     $result = $resultSet->toArray();
+
+    // If result is Result, and sql is query, you can treat it as array
+    foreach ($result as $row) {
+    }
+
+    // If result is Result, and sql is not query, you can fetch affected rows by
+    $affectRows = $result->getAffectedRows();
     
     
