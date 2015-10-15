@@ -3,14 +3,17 @@
 You can access its instance by:
 
     // Use connection config in service.database.php
-    $dbGetway = Pi::db()->loadDb();
+    $dbGetway = Pi::db();
+    $dbGetway = Pi::service('database')->loadDb();
     // Or use custom connection config
     $options = [
         'connection' => [...],
         'schema'     => ...,
         ...
     ];
-    $dbGetway = Pi::db()->loadDb($options);
+    $dbGetway = Pi::db($options);
+    // Or
+    $dbGetway = Pi::service('database')->loadDb($options);
 
 # APIs
 
