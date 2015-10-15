@@ -34,9 +34,9 @@ Execute a sql.
             'password'  => 'test',
         ],
     ];
-    $adapter = Pi::db()->loadDb($connectOptions)->adapter();
+    $adapter = Pi::db($connectOptions)->adapter();
     // Or connect database of Pi
-    $adapter = Pi::db()->loadDb()->adapter();
+    $adapter = Pi::db($connectOptions)->adapter();
     // Execute query sql directly, result will be ResultSet/ResultSet instance
     $sql = 'select id from demo where active = 1';
     $resultSet = $adapter->query($sql, 'execute');
