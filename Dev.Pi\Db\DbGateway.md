@@ -36,8 +36,8 @@ Return value is a `Pi\Db\Adapter\Adapter` instance.
 
 **Examples**
 
-    $dbAdapter = Pi::db()->loadDb()->getAdapter('slave');
-    $dbAdapter = Pi::db()->loadDb()->getAdapter();
+    $dbAdapter = Pi::db()->getAdapter('slave');
+    $dbAdapter = Pi::db()->getAdapter();
 
 
 
