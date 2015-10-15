@@ -1,1 +1,65 @@
 * [Zend\Db\Adapter\Profiler\Profiler]()
+
+# APIs
+
+query
+---------------------
+
+    query($sql, $parametersOrQueryMode = self::QUERY_MODE_PREPARE, ResultSet\ResultSetInterface $resultPrototype = null)
+
+Execute a sql.
+
+**Parameters**
+
+  * sql
+
+  Sql statement.
+
+  * parametersOrQueryMode
+
+  Sql parameters or query mode. String indicates that this parameter is query mode, only `Adapter::QUERY_MODE_PREPARE` or `Adapter::QUERY_MODE_EXECUTE` can be used; array or `ParameterContainer` indicates it's sql parameters, and sql will execute in mode `QUERY_MODE_PREPARE`.
+
+**Return**
+
+  Return value is instance of `Driver\ResultInterface` if sql is not a query sql, or `ResultSet\ResultSet` if sql is a query sql.
+
+**Examples**
+
+    // Connect database by custom config
+    $connectOptions = [
+        'connection' => [
+            'driver'    => 'pdo',
+            'dsn'       => 'mysql:host=localhost;dbname=test',
+            'username'  => 'test',
+            'password'  => 'test',
+        ],
+    ];
+    $adapter = Pi::db()->loadDb($connectOptions)->adapter();
+    // Or connect database of Pi
+    $adapter = Pi::db()->loadDb()->adapter();
+    // Execute query sql directly, result will be ResultSet/ResultSet instance
+    $sql = 'select id from demo where active = 1';
+    $resultSet = $adapter->query($sql, 'execute');
+    $resultSet = $adapter->query($sql, Zend\Db\Adapter\Adapter::QUERY_MODE_EXECUTE);
+
+    // Execute sql directly, result will be Result instance
+    $sql = 'update demo set active = 1 where id = 2';
+    $result = $adapter->query($sql, 'execute');
+
+    // Execute prepare statement, sql is query, result will be ResultSet/ResultSet instance
+    $sql = 'select id from demo where active = :active';
+    $parameterContainer = new \Zend\Db\Adapter\ParameterContainer(['active' => 1]);
+    $statement = $adapter->query($sql);
+    $statement->setParameterContainer($parameterContainer);
+    $resultSet = $statement->execute();
+    // Or
+    $resultSet = $adapter->query($sql, ['active' => 1]);
+
+    // Execute prepare statement, sql is not query, result will be Result instance
+    $sql = 'update demo set active = :active where id = :id';
+    $resultSet = $adapter->query($sql, [
+        'active' => 1,
+        'id'     => 1,
+    ]);
+    
+    
