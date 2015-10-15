@@ -46,13 +46,13 @@ Execute a sql.
     $sql = 'update demo set active = 1 where id = 2';
     $result = $adapter->query($sql, 'execute');
 
-    // Execute prepare statement, sql is query, result will be ResultSet/ResultSet instance
+    // Execute prepare statement, sql is query, result is be Result instance
     $sql = 'select id from demo where active = :active';
     $parameterContainer = new \Zend\Db\Adapter\ParameterContainer(['active' => 1]);
     $statement = $adapter->query($sql);
     $statement->setParameterContainer($parameterContainer);
-    $resultSet = $statement->execute();
-    // Or
+    $result    = $statement->execute();
+    // Or, result is ResultSet/ResultSet
     $resultSet = $adapter->query($sql, ['active' => 1]);
 
     // Execute prepare statement, sql is not query, result will be Result instance
