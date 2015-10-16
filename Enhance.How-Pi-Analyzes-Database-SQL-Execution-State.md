@@ -5,7 +5,7 @@ As we know, the entry instance of Zend is `Zend\Db\Adapter\Adapter` and Pi inher
     $adapter = Pi::db();
 
 Then we can operate database without any problems by using provided APIs. For more information and API, please refer to:
-* [Pi Gateway](https://github.com/pi-engine/pi/wiki/Dev.Pi%5CDb%5CDbGateway).
+* [Pi Gateway](https://github.com/pi-engine/pi/wiki/Dev.Pi%5CDb%5CDbGateway)
 * [Pi Model](https://github.com/pi-engine/pi/wiki/Dev.Module-Database)
 
 
