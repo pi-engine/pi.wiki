@@ -36,7 +36,8 @@ Execute a sql.
     ];
     $adapter = Pi::db($connectOptions)->adapter();
     // Or connect database of Pi
-    $adapter = Pi::db($connectOptions)->adapter();
+    $adapter = Pi::db()->adapter();
+
     // Execute query sql directly, result will be ResultSet/ResultSet instance
     $sql = 'select id from demo where active = 1';
     $resultSet = $adapter->query($sql, 'execute');
@@ -46,12 +47,15 @@ Execute a sql.
     $sql = 'update demo set active = 1 where id = 2';
     $result = $adapter->query($sql, 'execute');
 
-    // Execute prepare statement, sql is query, result is be Result instance
+    // Execute prepare statement, sql is query, result will be Result instance
     $sql = 'select id from demo where active = :active';
     $parameterContainer = new \Zend\Db\Adapter\ParameterContainer(['active' => 1]);
     $statement = $adapter->query($sql);
     $statement->setParameterContainer($parameterContainer);
     $result    = $statement->execute();
+    // Or 
+    $statement = $adapter->query($sql);
+    $result    = $statement->execute(['active' => 1]);
     // Or, result is ResultSet/ResultSet
     $resultSet = $adapter->query($sql, ['active' => 1]);
 
@@ -72,4 +76,16 @@ Execute a sql.
     // If result is Result, and sql is not query, you can fetch affected rows by
     $affectRows = $result->getAffectedRows();
     
-    
+
+Use prepare to execute multi sql
+
+    // These code will send prepare sql each execution
+    $sql = 'update demo set active = :active where id = :id';
+    $adapter->query($sql, ['active' => 1, 'id' => 1]);
+    $adapter->query($sql, ['active' => 0, 'id' => 2]);
+
+    // These code will send prepare sql only once, and bind parameters will be send each execution
+    $sql = 'update demo set active = :active where id = :id';
+    $statement = $adapter->query($sql);
+    $statement->execute(['active' => 1, 'id' => 1]);
+    $statement->execute(['active' => 0, 'id' => 2]);
