@@ -64,6 +64,8 @@ setTablePrefix
 
 Set table prefix. This string will prepend before table name, this is a common process in Pi, if your custom table donnot contain prefix, just ignore this method.
 
+**Note: ** use `Pi::db()->setTablePrefix()` to change table prefix will occur system error.
+
 **Parameters**
 
   * prefix
@@ -102,7 +104,9 @@ setCorePrefix
 
     setCorePrefix($prefix)
 
-Pi engine has module table and system table, with table name format as <table prefix>_<module name>_<table name> and <table prefix>_core_<table name> respectively, and the `core_` string is the default core prefix, it just affect the system tables. But this method will not affect Pi's installed table.
+Pi engine has module table and system table, with table name format as <table prefix>_<module name>_<table name> and <table prefix>_core_<table name> respectively, and the `core_` string is the default core prefix, it just affect the system tables.
+
+**Note: ** use `Pi::db()->setCorePrefix()` to change core prefix will occur system error.
 
 **Parameters**
 
@@ -144,6 +148,236 @@ Prefix string.
 
     $corePrefix = Pi::db()->getCorePrefix();
 
-Result is
+Result is:
 
     core_
+
+
+
+
+setSchema
+---------------------
+
+    setSchema($schema)
+
+Set database schema.
+
+**Note: ** use `Pi::db()->setSchema()` to change schema will occur system error.
+
+**Parameters**
+
+  * schema
+
+  Database schema name.
+
+**Return**
+
+Gateway instance.
+
+**Examples**
+
+    $options = [
+        'connection' => [...],
+    ];
+    $dbGateway = Pi::db($options)->setSchema('demo');
+    $model     = $dbGateway->model('test');
+
+
+
+
+getSchema
+---------------------
+
+    getSchema()
+
+Get database schema.
+
+**Return**
+
+Schema name.
+
+**Examples**
+
+    $schema = Pi::db()->getSchema();
+
+
+
+createAdapter
+---------------------
+
+    createAdapter(array $config, $platform = null)
+
+Create a db adapter instance, as well as add Pi DbProfiler to it for sql execution analyzing, and then the adapter can be used to operate database.
+
+**Parameters**
+
+  * config
+
+  Storage connect configuration.
+
+  * platform
+
+  Storage platform, such as `Mysql`, `SqlServer`, `Oracle`, `Sqlite`, `Postgresql`, `IbmDb2`.
+
+**Return**
+
+Adapter instance inherit from `Zend\Db\Adapter\AdapterInterface`, which is `Zend\Db\Adapter\Adapter`.
+
+**Examples**
+
+    $options = [
+        'connection' => [
+            'driver'    => 'pdo',
+            'dsn'       => 'mysql:host=localhost;dbname=test',
+            'username'  => 'test',
+            'password'  => 'test',
+        ],
+        'schema'     => ...,
+        ...
+    ];
+    $adapter = Pi::db()->createAdapter($options);
+    $adapter = Pi::db()->createAdapter($options, 'mysql');
+
+
+
+setAdapter
+---------------------
+
+    setAdapter(Adapter $adapter, $type = null)
+
+Set database adapter.
+
+**Parameters**
+
+  adapter
+
+  `Zend\Db\Adapter\AdapterInterface` instance.
+
+  type
+
+  Master or slave adapter, its value is `master` or `slave`.
+
+**Return**
+
+Gateway instance.
+
+**Examples**
+
+    $options = [
+        'connection' => [
+            'hostname' => '192.168.0.1',
+            ...
+        ]
+    ];   
+    $adapter = new \Zend\Db\Adapter\Adapter($options);
+    Pi::db()->setAdapter($adapter, 'master');
+    $options['connection']['hostname'] = '192.168.0.2';
+    Pi::db()->setAdapter($adapter, 'slave');
+
+    // Set adapter for only on database
+    Pi::db()->setAdapter($adapter);
+
+
+
+getAdapter
+---------------------
+
+    getAdapter($type = null)
+
+Get database adapter already initialized.
+
+**Parameters**
+
+  type
+
+  Get a master or slave adapter.
+
+**Return**
+
+Adapter instance.
+
+**Examples**
+
+    $adapter = Pi::db()->getAdapter();
+
+
+adapter
+---------------------
+
+    adapter($type = null)
+
+As same as `getAdapter()`, for more information about how adapter uses, please refer [Db Adapter](https://github.com/pi-engine/pi/wiki/Dev.Pi%5CDb%5CAdapter%5CAdapter).
+
+
+
+prefix
+---------------------
+
+    prefix($table = '', $type = '')
+
+Get table name according to Pi rule.
+
+**Parameters**
+
+  table
+
+  Table name.
+
+  type
+
+  `core` value indicated getting a system table, or module name indicated getting a module table.
+
+**Return**
+
+Table full name.
+
+**Examples**
+
+    $table = Pi::db()->prefix('test', 'demo');
+    $table = Pi::db()->prefix('test');
+
+Result will be as follows if table prefix is `pi_`:
+
+    pi_demo_test
+    pi_core_test
+
+
+
+
+model
+---------------------
+
+    model($name, $options = array())
+
+Get database model instance.
+
+**Parameters**
+
+  name
+
+  Name for initializing class name.
+
+    - <module name>/<table name>: class 'Module\<module name>\Model\<table name>' will be initialized if it exists. 
+    - <table name>: class 'Pi\Application\Model\Model' will be used as table instance if `type` field of `$options` is not set.
+
+  options
+
+  Optional data, fields can be:
+
+  - <prefix>: set table prefix.
+  - <name>: table name.
+  - <adapter>: adapter instance.
+  - <type>: use for generating class name, for example, `testOne` will be map to class 'Pi\Application\Model\Test\One'.
+
+**Return**
+
+Model instance.
+
+**Examples**
+
+    // Instance of core test table
+    $model = Pi::db()->model('test');
+    // Instance of test table of demo module
+    $model = Pi::db()->model('demo/test');
+    // Instance of user account instance
+    $model = Pi::db()->model('test', ['type' => 'User\\Account']);
