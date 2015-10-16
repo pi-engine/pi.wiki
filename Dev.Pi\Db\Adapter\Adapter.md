@@ -1,4 +1,25 @@
+# How to fetch this instance in Pi
+
+You can use the following codes either to connect database belongs to other system, or database which configuration is in service.database.php for Pi:
+
+    // Connect database not belongs to Pi
+    $connectOptions = [
+        'connection' => [
+            'driver'    => 'pdo',
+            'dsn'       => 'mysql:host=localhost;dbname=test',
+            'username'  => 'test',
+            'password'  => 'test',
+        ],
+    ];
+    $adapter = Pi::db($connectOptions)->adapter();
+
+    // Connect to Pi's database
+    $adapter = Pi::db()->adapter();
+
+More:
+
 * [Zend\Db\Adapter\Profiler\Profiler]()
+
 
 # APIs
 
@@ -24,19 +45,6 @@ Execute a sql.
   Return value is instance of `Driver\ResultInterface` if sql is not a query sql, or `ResultSet\ResultSet` if sql is a query sql.
 
 **Examples**
-
-    // Connect database by custom config
-    $connectOptions = [
-        'connection' => [
-            'driver'    => 'pdo',
-            'dsn'       => 'mysql:host=localhost;dbname=test',
-            'username'  => 'test',
-            'password'  => 'test',
-        ],
-    ];
-    $adapter = Pi::db($connectOptions)->adapter();
-    // Or connect database of Pi
-    $adapter = Pi::db()->adapter();
 
     // Execute query sql directly, result will be ResultSet/ResultSet instance
     $sql = 'select id from demo where active = 1';
