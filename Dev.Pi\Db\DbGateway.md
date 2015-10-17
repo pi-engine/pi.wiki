@@ -64,7 +64,7 @@ setTablePrefix
 
 Set table prefix. This string will prepend before table name, this is a common process in Pi, if your custom table donnot contain prefix, just ignore this method.
 
-**Note: ** use `Pi::db()->setTablePrefix()` to change table prefix will occur system error.
+**Note:** use `Pi::db()->setTablePrefix()` to change table prefix will occur system error.
 
 **Parameters**
 
