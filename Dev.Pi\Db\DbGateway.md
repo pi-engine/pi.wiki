@@ -106,7 +106,7 @@ setCorePrefix
 
 Pi engine has module table and system table, with table name format as <table prefix>_<module name>_<table name> and <table prefix>_core_<table name> respectively, and the `core_` string is the default core prefix, it just affect the system tables.
 
-**Note: ** use `Pi::db()->setCorePrefix()` to change core prefix will occur system error.
+**Note:** use `Pi::db()->setCorePrefix()` to change core prefix will occur system error.
 
 **Parameters**
 
@@ -162,7 +162,7 @@ setSchema
 
 Set database schema.
 
-**Note: ** use `Pi::db()->setSchema()` to change schema will occur system error.
+**Note:** use `Pi::db()->setSchema()` to change schema will occur system error.
 
 **Parameters**
 
