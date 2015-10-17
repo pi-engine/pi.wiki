@@ -459,6 +459,10 @@ Create a sql expression object.
 
   Parameter types, should match with parameters.
 
+  - identifier: means the replaced value is column
+  - value: means the replaced value is value
+  - literal: means the replaced value is a part of sql statement
+
 **Return**
 
 Pi\Db\Sql\Expression instance.
@@ -481,5 +485,214 @@ Pi\Db\Sql\Expression instance.
     $expression = Pi::db()->expression('?');
     $select = $model->select()->where(['title' => $expression]);
     $model->selectWith($select);
-    $expression = Pi::db()->expression('from_unixtime(?)', ['2015-09-01'], ['identifier']);
+
+    // SELECT * FROM `core_module` WHERE `update` = from_unixtime('2015-09-01');
+    $expression = Pi::db()->expression('from_unixtime(?)', ['2015-09-01'], ['value']);
+    $select = $model->select()->where(['update' => $expression]);
+    $model->selectWith($select);
     
+    // Sql is as same as that above, change the first type from 'literal' to 'value' will occur error
+    $expression = Pi::db()->expression('?(?)', ['from_unixtime', '2015-09-01'], ['literal', 'value']);
+
+
+
+
+profiler
+---------------------
+
+    profiler(DbProfiler $profiler = null)
+
+Set database profiler.
+
+**Parameters**
+
+  profiler
+
+  Database profiler instance, if this parameter is not given, default `Pi\Log\DbProfiler` will be used.
+
+**Return**
+
+Gateway instance.
+
+
+
+
+
+sql
+---------------------
+
+    sql(Adapter $adapter = null, $table = '')
+
+Create `Pi\Db\Sql\Sql` instance, this class is an entry to organize SQL by using APIs.
+
+**Parameters**
+
+  adapter
+
+  Database adapter instance.
+
+  table
+
+  Table name to use.
+
+**Return**
+
+Pi\Db\Sql\Sql instance.
+
+**Examples**
+
+    $adapter = Pi::db()->adapter();
+    $sql     = Pi::db()->sql($adapter, 'module');
+    // Alternative
+    $sql     = Pi::db()->sql(null, 'module');
+    // Result is module
+    $table   = $sql->getTable();
+    // Result is: SELECT * FROM `core_module` WHERE `id` = '1'
+    $sqlString = $sql->select()->where(['id' => 1])->getSqlString();
+
+For more information about how sql is organized by API, please refer [Pi Database](https://github.com/pi-engine/pi/wiki/Dev.Module-Database)
+
+
+
+
+
+select
+---------------------
+
+    select($table = '')
+
+Create `Pi\Db\Sql\Select` instance.
+
+**Parameters**
+
+  table
+
+  Table name to use.
+
+**Return**
+
+Pi\Db\Sql\Select instance.
+
+**Examples**
+
+    $select = Pi::db()->select('module');
+    $sqlString = $select->where(['id' => 1])->getSqlString();
+    $select->columns(['id', 'update'])->offset(1)->limit(2);
+
+
+
+
+insert
+---------------------
+
+    insert($table = '')
+
+Create `Zend\Db\Sql\Insert` instance.
+
+**Parameters**
+
+  table
+
+  Table name to use.
+
+**Return**
+
+Zend\Db\Sql\Insert instance.
+
+**Examples**
+
+    // Insert from select
+    $insert = Pi::db()->insert('module');
+    $select = Pi::db()->select('module')->where(['id' => 1]);
+    // Result is INSERT INTO `core_module` SELECT * FROM `jdb_core_module` WHERE `id` = '1'
+    // This statement is surely can not be execute because duplicate of primary key id
+    $sqlString = $insert->select($select)->getSqlString();
+
+    // Common insert
+    // Result is INSERT INTO `core_module` ("name", "version") VALUES ('test', '1.0.0')
+    $insert->values([
+        'name'    => 'test',
+        'version' => '1.0.0'
+    ]);
+    $sqlString = $insert->getSqlString();
+
+
+
+
+update
+---------------------
+
+    update($table = '')
+
+Create `Zend\Db\Sql\Update` instance.
+
+**Parameters**
+
+  table
+
+  Table name to use.
+
+**Return**
+
+Zend\Db\Sql\Update instance.
+
+**Examples**
+
+    // Result is UPDATE `core_module` SET `name` = 'test', `version` = '1.0.0' WHERE `id` = '1'
+    $update = Pi::db()->update('module');
+    $update->set([
+        'name'    => 'test',
+        'version' => '1.0.0'
+    ])->where(['id' => 1]);
+    $sqlString = $update->getSqlString();
+
+
+
+
+delete
+---------------------
+
+    delete($table = '')
+
+Create `Zend\Db\Sql\Delete` instance.
+
+**Parameters**
+
+  table
+
+  Table name to use.
+
+**Return**
+
+Zend\Db\Sql\Delete instance.
+
+**Examples**
+
+    // Result is DELETE FROM `core_module` WHERE `name` = 'test'
+    $delete = Pi::db()->delete('module');
+    $delete->where(['name' => 'test']);
+    $sqlString = $delete->getSqlString();
+
+
+
+
+query
+---------------------
+
+    query($sql)
+
+Execute a sql query.
+
+**Parameters**
+
+  sql
+
+  Sql to execute.
+
+**Return**
+
+Result instance.
+
+**Examples**
+
+    $result = Pi::db()->query('select * from `core_module` where `id` = 1');
