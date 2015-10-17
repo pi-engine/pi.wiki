@@ -21,7 +21,7 @@ Now we can focus on the Pi/Application/Service folder, and find all services pro
 * [Pi::service('comment')]()
 * [Pi::service('config')]()
 * [Pi::service('cookie')]()
-* [Pi::service('database')]()
+* [Pi::service('database')](https://github.com/pi-engine/pi/wiki/Dev.Pi.service.database)
 * [Pi::service('editor')]()
 * [Pi::service('event')]()
 * [Pi::service('geoIp')]()
