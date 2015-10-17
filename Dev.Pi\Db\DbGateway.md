@@ -381,3 +381,105 @@ Model instance.
     $model = Pi::db()->model('demo/test');
     // Instance of user account instance
     $model = Pi::db()->model('test', ['type' => 'User\\Account']);
+
+
+
+
+metadata
+---------------------
+
+    metadata()
+
+Get `Zend\Db\Metadata\Metadata` instance, metadata class is used to cache databases and tables details, for more information about metadata, please refer [Zend Metadata]().
+
+**Return**
+
+Zend\Db\Metadata\Metadata instance.
+
+**Examples**
+
+    // Get all schemas of the mysql server
+    $schemas = Pi::db()->metadata()->getSchemas();
+    // Get all table names of demo schema
+    $tableNames = Pi::db()->metadata()->getTableNames('demo');
+
+
+
+
+where
+---------------------
+
+    where($predicate = null)
+
+Create a where object, it is will be very useful to assemble complex sql.
+
+**Parameters**
+
+  predicate
+
+  Where condition.
+
+**Return**
+
+Pi\Db\Sql\Where instance.
+
+**Examples**
+
+    // SELECT * FROM `core_config` WHERE `category` = 'general' AND `module` = 'system' OR (`category` = 'user' AND `name` LIKE 'uname_%')
+    $whereObj1 = Pi::db()->where("`category` = 'user' and `name` like 'uname_%'");
+    $whereObj2 = Pi::db()->where(['category' => 'general', 'module' => 'system']);
+    $whereObj2->orPredicate($whereObj1);
+    $rowset = Pi::model('config')->select($whereObj2);
+
+
+
+
+expression
+---------------------
+
+    expression(
+        $expression = '',
+        $parameters = null,
+        array $types = array()
+    )
+
+Create a sql expression object.
+
+**Parameters**
+
+  expression
+
+  Expression string, such as 'count(*)'.
+
+  parameters
+
+  Parameters to replace ? in expression.
+
+  types
+
+  Parameter types, should match with parameters.
+
+**Return**
+
+Pi\Db\Sql\Expression instance.
+
+**Examples**
+
+    $model = Pi::model('module');
+
+    // SELECT count(*) AS `count` FROM `core_module`;
+    $expression = Pi::db()->expression('count(*)');
+    $select = $model->select()->columns(['count' => $expression]);
+    $model->selectWith($select);
+
+    // SELECT sum(id) AS `sum` FROM `core_module`
+    $expression = Pi::db()->expression('sum(?)', 'id', ['identifier']);
+    $select = $model->select()->columns(['sum' => $expression]);
+    $model->selectWith($select);
+
+    // SELECT * FROM `core_module` WHERE `title` = null
+    $expression = Pi::db()->expression('?');
+    $select = $model->select()->where(['title' => $expression]);
+    $model->selectWith($select);
+    $expression = Pi::db()->expression('from_unixtime(?)', ['2015-09-01'], ['identifier']);
+    
