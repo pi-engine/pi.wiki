@@ -1,3 +1,12 @@
+# Brief
+
+This document introduce you how to use Pi API to operate database, the article include:
+
+* [Operate Pi Install Database by API]()
+* [Connect Outer Database by API]()
+
+# Connect Pi Install Database
+
 **Database queries**
 
 
@@ -205,3 +214,7 @@ In Pi, `delete()` method is used to delete data, this method also need you to ca
 You can also use `delete()` method provide by Zend:
 
     $this->getModel('userinfo')->delete(array('id' => $id));
+
+
+# Connect Outer Database
+
