@@ -7,8 +7,7 @@ This document introduce you how to use Pi API to operate database, the article i
 
 # Connect Pi Install Database
 
-**Database queries**
-
+### Database queries
 
 Pi have encapsulated a class for user to operate tables of the installed database. And the API is in `Pi.php` file, so you should include its namespace:
 
@@ -50,11 +49,10 @@ It also takes two parameters, first one for `table` to operate; and second one i
     // Table is cms_article when access page of cms module that clone from article
     $model = $this->getModel('article');
 
-**Select**
+### Select
 
 Pi provides us a `select()` method to fetch data from table, this method inherits from `select()` method of Zend.
 
-  
     $select = $model->select();
     $rowset = $model->selectWith($select);
 
@@ -77,14 +75,25 @@ The first block will return all data of table, the second and third block has th
     // 'age' <= '45'
     $rowset = $model->select(array('age <= ?' => '23'));
 
-Using SQL `IN`:
+* Print SQL:
+
+Use `getSqlString()` method, you can print out your sql for reviewing:
+
+    $select = $model->select()->where(['username' => 'root']);
+    $sql    = $select->getSqlString();
+
+* Using SQL `IN`
+
+Just give an array to a field:
 
     $ids = array('1', '2', '4', '7');
     $rowset = $model->select(array('id' => $ids));
 
 This code will select the id equal to anyone in the `$ids` array.
       
-Using `order`, `limit`:
+* Using `order`, `limit`
+
+For example:
 
     $select = $model->select()->where(array('username' => 'root'))
                             ->order(array('username ASC'));
@@ -95,22 +104,24 @@ Using `order`, `limit`:
                             ->limit(20);
     $rowset = $model->selectWith($select);
 
-Using `group`:
+* Using `group`
 
+For example:
   
     $select = $model->select()->group(array('name', 'id'));
     $select = $model->select()->group('name');
+    $select = $model->select()->group('name asc, time desc');
 
-Selecting columns:
+* Selecting columns:
 
-  
+For example:
+
     $select = $model->select()->where(array('username' => 'root'))
                             ->columns(array('username', 'age', 'email'));
     $rowset = $model->selectWith($select);
 
 Removing the repeat data when selects:
 
-  
     $select = $model->select()->where()->columns(array('username' => new \Zend\Db\Sql\Expression('distinct username')));
     $rowset = $model->selectWith($select);
 
@@ -145,8 +156,56 @@ You may find there has repeat username `root`, if you want to remove the repeat 
                     ->group('username');
     $rowset = $model->selectWith($select);
 
+* Using `AS`
 
-**Select from multi-table**
+Sometime developer want to rename a field, you can use `columns()` method:
+
+    // select long_name_count as count ...
+    $select = $model->select()->columns([
+        'count' => 'long_name_count',
+    ]);
+
+* Using expression to assemble complex sql
+
+**use function in column**
+
+    // select count(*) as count ...
+    $select = $model->select()->columns(['count' => new \Zend\Db\Sql\Expression('count(*)')]);
+    $expression = Pi::db()->expression('count(*)');
+    $select = $model->select()->columns(['count' => $expression]);
+    // select sum(total) as sum ...
+    $select = $model->select()->columns(['sum' => new \Zend\Db\Sql\Expression('sum(total)')]);
+
+**use function in where**
+
+    // select * from ... where time > from_unixtime('2015-10-01')
+    $expression = Pi::db()->expression('from_unixtime(?)', ['2015-10-01']);
+    $select = $model->select()->where(['time > ?' => $expression]);
+
+More information about expression, please refer [Pi Db Expression](https://github.com/pi-engine/pi/wiki/Dev.Pi%5CDb%5CDbGateway#expression)
+
+
+* Assemble complex where condition
+
+**OR condition**
+
+    // select * from ... where active = 1 or status = 1 or name = 'test'
+    $select = $model->select()->where([
+        'active' => 1,
+        'status' => 1,
+        'name'   => 'test',
+    ], 'OR');
+
+**OR and AND mixed condition**
+
+    // select * from ... where active = 1 and status = 1 or (category = 1 AND name like 'test');
+    $where = Pi::db()->where(['active' => 1, 'status' => 1]);
+    $whereSub = Pi::db()->where("(category = 1 AND name like 'test')");
+    $where->orPredicate($whereSub);
+    $select = $model->select()->where($where);
+
+
+* Select from multi-table
 
 Zend provides us a method call `join()` to join another table to compact.
 
@@ -178,7 +237,7 @@ The SQL statement of this code will be as same as:
 
     'SELECT userid.id AS id, userinfo.email AS email FROM userid INNER JOIN userinfo AS info ON info.username = userid.username'
 
-**Insert**
+### Insert
 
 Now we have a model instance, it can be used to call methods for inserting, updating and deleting data. The following codes will insert data into table.
 
@@ -197,7 +256,7 @@ In the codes, `$data` parameter of `createRow()` method is an array which contai
 
 Then a `save()` method is called to insert data into table, and finally use `$row->id` to assure the data is insert correctly.
 
-**Update**
+### Update
 
 The `save()` method also allow user to update data of tables. But something should be done before using `save()` method. Such as fetching the id of the data you want to update and getting instance of the rowset.
 
@@ -221,7 +280,7 @@ Certainly you can also use a simple method `update()` to update data.
   
     $model->update(array('password' => $password), array('username' => 'root'));
 
-**Delete**
+### Delete
 
 In Pi, `delete()` method is used to delete data, this method also need you to call `find()` method.
 
