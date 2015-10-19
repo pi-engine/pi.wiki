@@ -353,14 +353,14 @@ Get database model instance.
 
 **Parameters**
 
-  name
+  * name
 
   Name for initializing class name.
 
   - `<module name>/<table name>`: class 'Module\<module name>\Model\<table name>' will be initialized if it exists. 
   - `<table name>`: class 'Pi\Application\Model\Model' will be used as table instance if `type` field of `$options` is not set.
 
-  options
+  * options
 
   Optional data, fields can be:
 
