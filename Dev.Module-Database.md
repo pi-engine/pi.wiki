@@ -345,4 +345,7 @@ If you want to connect to anther Pi database, and do not want to use site API, i
     $select = $model->select()->columns(['id'])->where(['id' => 1])->order('id asc')->limit(1);
     $rowset = $model->selectWith($select)->toArray();
 
-    // select things from module table, pi_demo_
+    // select things from module table, pi_page_page
+    $model = Pi::db($options)->model('page/page');
+    $row   = $model->find('about', 'name');
+    $name  = $row->name;
