@@ -357,17 +357,17 @@ Get database model instance.
 
   Name for initializing class name.
 
-  - <module name>/<table name>: class 'Module\<module name>\Model\<table name>' will be initialized if it exists. 
-  - <table name>: class 'Pi\Application\Model\Model' will be used as table instance if `type` field of `$options` is not set.
+  - `<module name>/<table name>`: class 'Module\<module name>\Model\<table name>' will be initialized if it exists. 
+  - `<table name>`: class 'Pi\Application\Model\Model' will be used as table instance if `type` field of `$options` is not set.
 
   options
 
   Optional data, fields can be:
 
-  - <prefix>: set table prefix.
-  - <name>: table name.
-  - <adapter>: adapter instance.
-  - <type>: use for generating class name, for example, `testOne` will be map to class 'Pi\Application\Model\Test\One'.
+  - `<prefix>`: set table prefix.
+  - `<name>`: table name.
+  - `<adapter>`: adapter instance.
+  - `<type>`: use for generating class name, for example, `testOne` will be map to class 'Pi\Application\Model\Test\One'.
 
 **Return**
 
