@@ -26,11 +26,29 @@ which can be ignored. This method finally return a `Pi\Application\Model\ModelAb
 
 Supposing the prefix of table is `xe`, and current module is `login`, hence, the first line will return an instance which relates to table `xe_core_user`. The `xe_core_user` table is a system table. The second line and third line will return same result, and its table operated is `xe_login_user`.
 
-The other method to operate table is `getModel()`, but this method can not operate tables create by system. For example, if you want to operate table `xe_login_user`, using the follow code:
+**Note:** you can think this method as GLOBAL API, you can call it everywhere to get the model.
 
-    $model = $this->getModel('user');
+The other method to operate table is `getModel()`, this method can only used in controller.
 
-**Note:** we recommend you to use `getModel()` to fetch current module tables when codes, because the installed module name will change when the module is installed multi-times.
+It also takes two parameters, first one for `table` to operate; and second one is module name, and it can be skip when operate table of current module. For example:
+
+    // In system module, operate core_route table
+    $model = $this->getModel('route');
+
+    // In system module, operate user_profile table
+    $model = $this->getModel('profile', 'user');
+
+    // In user module, operate user_profile table
+    $model = $this->getModel('profile');
+
+    // In user module, operate core_module table
+    $model = $this->getModel('module', 'system');
+
+**Note:** we recommend you to use `getModel()` to fetch current module tables, because the installed module name will change when the module is installed multi-times (due to module clone). For example:
+
+    // Table is article_article when access page of article module
+    // Table is cms_article when access page of cms module that clone from article
+    $model = $this->getModel('article');
 
 **Select**
 
