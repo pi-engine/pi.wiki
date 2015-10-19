@@ -426,7 +426,7 @@ Pi\Db\Sql\Where instance.
 **Examples**
 
     // SELECT * FROM `core_config` WHERE `category` = 'general' AND `module` = 'system' OR (`category` = 'user' AND `name` LIKE 'uname_%')
-    $whereObj1 = Pi::db()->where("`category` = 'user' and `name` like 'uname_%'");
+    $whereObj1 = Pi::db()->where("(`category` = 'user' and `name` like 'uname_%')");
     $whereObj2 = Pi::db()->where(['category' => 'general', 'module' => 'system']);
     $whereObj2->orPredicate($whereObj1);
     $rowset = Pi::model('config')->select($whereObj2);
