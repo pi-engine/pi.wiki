@@ -278,7 +278,7 @@ Select with prepare will make the PDO send sql query and parameter values separa
     Pi::db($options)->delete('delete from `demo` where `id` = :id', ['id' => 1]);
     
 
-More about query API, please refer (Pi Db Adapter)[https://github.com/pi-engine/pi/wiki/Dev.Pi%5CDb%5CAdapter%5CAdapter#query]
+More about query API, please refer [Pi Db Adapter](https://github.com/pi-engine/pi/wiki/Dev.Pi%5CDb%5CAdapter%5CAdapter#query)
 
 
 ### Execute query by Provided API
