@@ -3,7 +3,7 @@
 This document introduce you how to use Pi API to operate database, the article include:
 
 * [Operate Pi Install Database by API](https://github.com/pi-engine/pi/wiki/Dev.Module-Database#connect-pi-install-database)
-* [Connect Outer Database by API]()
+* [Connect Outer Database by API](https://github.com/pi-engine/pi/wiki/Dev.Module-Database#connect-outer-database)
 
 # Connect Pi Install Database
 
@@ -217,3 +217,132 @@ You can also use `delete()` method provide by Zend:
 
 
 # Connect Outer Database
+
+### Execute query directly
+
+**Operate via sql**
+
+Sometimes developers want to connect other database to do some database operation. You can use the following codes to achieve this task:
+
+    $options = [
+        'connection'    => [
+            'driver'    => 'pdo',
+            'dsn'       => 'mysql:host=localhost;dbname=test',
+            'username'  => 'test',
+            'password'  => 'test',
+
+            // Recommend you to add this config
+            'driver_options'   => [
+                \PDO::MYSQL_ATTR_INIT_COMMAND    => 'SET NAMES utf8 COLLATE utf8_general_ci',
+                \PDO::ATTR_PERSISTENT            => false,
+            ],
+        ],
+    ];
+    $count = 0;
+    $result = Pi::db($options)->query('select count(*) as `count` from `demo`');
+    foreach ($result as $row) {
+        $count = $row->count;
+    }
+
+    // Update
+    Pi::db($options)->query('update `demo` set `name` = 'test' where `id` = 1');
+
+    // Insert
+    $sql = "insert into `demo` (`name`, `description`) values ('test', '')";
+    Pi::db($options)->query($sql);
+
+    // Delete
+    Pi::db($options)->delete('delete from `demo` where `id` = 1');
+    
+**Operate with prepare**
+
+Select with prepare will make the PDO send sql query and parameter values separately, one of the benefit is that mysql will help us to escape the parameter values:
+
+    $sql = 'select * from `demo` where `id` = :id';
+    // $options is as same as above case
+    $resultSet = Pi::db($options)->adapter()->query($sql, ['id' => 1]);
+    $arraySet  = $resultSet->toArray();
+    // $arraySet is an array type
+
+    // Update
+    Pi::db($options)->query('update `demo` set `name` = 'test' where `id` = :id', ['id' => 1]);
+
+    // Insert
+    $sql = "insert into `demo` (`name`, `description`) values (':name', ':desc')";
+    Pi::db($options)->query($sql, [
+        'name' => 'test',
+        'desc' => '',
+    ]);
+
+    // Delete
+    Pi::db($options)->delete('delete from `demo` where `id` = :id', ['id' => 1]);
+    
+
+More about query API, please refer (Pi Db Adapter)[https://github.com/pi-engine/pi/wiki/Dev.Pi%5CDb%5CAdapter%5CAdapter#query]
+
+
+### Execute query by Provided API
+
+**Non Pi database**
+
+Developers can also connect and operate outer database by Pi API, such as `where()`, `columns`, etc. The only thing you need to do is get the `Pi\Application\Model\Model` instance:
+
+    $options = [
+        'connection'    => [
+            'driver'    => 'pdo',
+            'dsn'       => 'mysql:host=localhost;dbname=test',
+            'username'  => 'test',
+            'password'  => 'test',
+
+            // Recommend you to add this config
+            'driver_options'   => [
+                \PDO::MYSQL_ATTR_INIT_COMMAND    => 'SET NAMES utf8 COLLATE utf8_general_ci',
+                \PDO::ATTR_PERSISTENT            => false,
+            ],
+        ],
+        // This is required if it is not a Pi database
+        'core_prefix' => '',
+    ];
+    $model = Pi::db($options)->model('demo');
+    $select = $model->select()->columns(['id'])->where(['id' => 1])->order('id asc')->limit(1);
+    $rowset = $model->selectWith($select)->toArray();
+
+    // Update
+    $model->update(['name' => 'test'], ['id' => 1]);
+
+    // Insert
+    $row = $model->createRow(['name' => 'test']);
+    $row->save();
+    $id = $row->id;
+
+    // Delete
+    $model->delete(['id' => 1]);
+
+
+**Pi database**
+
+If you want to connect to anther Pi database, and do not want to use site API, it is recommends you to add table prefix and core prefix to the connection configuration:
+
+     $options = [
+        'connection'    => [
+            'driver'    => 'pdo',
+            'dsn'       => 'mysql:host=localhost;dbname=test',
+            'username'  => 'test',
+            'password'  => 'test',
+
+            // Recommend you to add this config
+            'driver_options'   => [
+                \PDO::MYSQL_ATTR_INIT_COMMAND    => 'SET NAMES utf8 COLLATE utf8_general_ci',
+                \PDO::ATTR_PERSISTENT            => false,
+            ],
+        ],
+        // This is table prefix of table of another Pi database
+        'table_prefix'  => 'pi_',
+        'core_prefix' => 'core_',
+    ];
+    // select things from pi_core_module
+    $model = Pi::db($options)->model('module');
+    $select = $model->select()->columns(['id'])->where(['id' => 1])->order('id asc')->limit(1);
+    $rowset = $model->selectWith($select)->toArray();
+
+    // select things from module table, pi_demo_
