@@ -2,7 +2,7 @@
 
 This document introduce you how to use Pi API to operate database, the article include:
 
-* [Operate Pi Install Database by API]()
+* [Operate Pi Install Database by API](https://github.com/pi-engine/pi/wiki/Dev.Module-Database#connect-pi-install-database)
 * [Connect Outer Database by API]()
 
 # Connect Pi Install Database
@@ -217,4 +217,3 @@ You can also use `delete()` method provide by Zend:
 
 
 # Connect Outer Database
-
