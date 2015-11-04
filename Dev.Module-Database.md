@@ -244,6 +244,16 @@ The SQL statement of this code will be as same as:
 
     'SELECT userid.id AS id, userinfo.email AS email FROM userid INNER JOIN userinfo AS info ON info.username = userid.username'
 
+**Sub-selection**
+
+Sometime we need to use sub-select to search items, just pass select object in where:
+
+    // Select * from core_route where module = (select name from core_module where id = 1 limit 1)
+    $subselect = Pi::model('module')->select()->columns(['name'])->where(['id' => 1])->limit(1);
+    $model  = Pi::model('route');
+    $select = $model->select()->where(['module' => $subselect]);
+    $rowset = $model->selectWith($select);
+
 ### Insert
 
 Now we have a model instance, it can be used to call methods for inserting, updating and deleting data. The following codes will insert data into table.
