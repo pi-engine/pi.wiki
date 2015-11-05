@@ -273,6 +273,28 @@ In the codes, `$data` parameter of `createRow()` method is an array which contai
 
 Then a `save()` method is called to insert data into table, and finally use `$row->id` to assure the data is insert correctly.
 
+**Insert data from other table**
+
+If you want to insert data which from other table, you can use select object, such as:
+
+    // Insert into `table_insert` (id, name) select id, name from demo where id < 100
+    $select = Pi::model('demo')->select()->columns(['id', 'name'])->where(['id < ?' => 100]);
+    $model  = Pi::model('table_insert');
+    $table  = $model->getTable();
+    $insert = Pi::db()->insert($table)->columns(['id', 'name']);
+    $insert->values($select);
+    $model->insertWith($insert);
+
+If the two tables have same structure, the columns can be ignored:
+
+    // Insert into `table_insert` select * from demo where id < 100
+    $select = Pi::model('demo')->select()->where(['id < ?' => 100]);
+    $model  = Pi::model('table_insert');
+    $table  = $model->getTable();
+    $insert = Pi::db()->insert($table);
+    $insert->values($select);
+    $model->insertWith($insert);
+
 ### Update
 
 The `save()` method also allow user to update data of tables. But something should be done before using `save()` method. Such as fetching the id of the data you want to update and getting instance of the rowset.
