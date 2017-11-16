@@ -790,11 +790,11 @@ $foo->bar(
 * "file-level" docblock contains phpDocumentor tags at a minimum:
 ```
 /**
- * Pi Engine (http://pialog.org/)
+ * Pi Engine (http://piengine.org/)
  *
- * @link      http://code.pialog.org for the Pi Engine source repository
- * @copyright Copyright (c) Pi Engine (http://pialog.org/)
- * @license   http://www.pialog.org/license.txt New BSD License
+ * @link      http://code.piengine.org for the Pi Engine source repository
+ * @copyright Copyright (c) Pi Engine (http://piengine.org/)
+ * @license   http://www.piengine.orgg/license.txt New BSD License
  */
 ```
 
