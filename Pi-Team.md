@@ -37,6 +37,11 @@ Team structure
 **[Lin Zongshu](http://github.com/linzongshu)** 
 + **Doc/Module/Release/Training**
 
+**[Frédéric TISSOT](https://github.com/esprit-dev)** 
+
+
+**[sta2m](https://github.com/sta2m)** 
+
 **Contributors**
 + [Dong Lijun](https://github.com/donglijun) 
   + **Development**
