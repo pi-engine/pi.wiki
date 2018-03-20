@@ -22,7 +22,7 @@ Team structure
 + **Module/Product/Test**
 + XOOPS: project member; Xoops Persian Leader
 + XOOPS account: voltan
-+ https://twitter.com/azizabadi_
++ [Twiiter](https://twitter.com/azizabadi_)
 
 **[Marc Desrousseaux](http://github.com/MarcoXoops)** 
 + **QA/Feature**
